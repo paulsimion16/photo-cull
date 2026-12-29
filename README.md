@@ -61,7 +61,8 @@ Open https://paulsimion16.github.io/photo-cull/ in Safari, tap Share, then Add t
 the Home Screen and after that it doesn't need internet anymore. The photos stay on your phone, nothing gets
 uploaded.
 
-Pick one day and not the whole card, because iOS first copies everything you select. It shows the JPEG that is
+Pick one day and not the whole card, because iOS first copies everything you select. If the card doesn't show up
+properly, copy the photos to the phone with the Files app and open that folder instead. It shows the JPEG that is
 inside the RAW, it can't develop the RAW. Saving goes through the Share menu, about 300 MB at a time.
 
 So far I only tested this version in Chrome with a phone-sized screen, not on a real iPhone.
