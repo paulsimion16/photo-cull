@@ -1,0 +1,53 @@
+name: iPhone app
+on:
+  push:
+    branches: [ios-app]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Create the Xcode project
+        run: |
+          mkdir -p out
+          brew install xcodegen >/dev/null
+          cd ios && xcodegen generate
+      - name: Build for the iPhone
+        run: |
+          set -o pipefail
+          cd ios
+          xcodebuild -project PhotoCull.xcodeproj -scheme PhotoCull -configuration Release -sdk iphoneos \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee ../out/build.log | grep -E "error:|warning: .*swift|BUILD" || { grep "error:" ../out/build.log; exit 1; }
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/PhotoCull.app Payload/
+          zip -qry ../out/PhotoCull.ipa Payload
+      - name: Try it in the simulator
+        run: |
+          set -x
+          python3 -m venv /tmp/py && /tmp/py/bin/pip -q install pillow
+          /tmp/py/bin/python ios/testcard.py /tmp/card
+          cd ios
+          xcodebuild -project PhotoCull.xcodeproj -scheme PhotoCull -configuration Debug -sdk iphonesimulator \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO > ../out/build-sim.log 2>&1
+          PHONE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([p['udid'] for r in sorted(d) if 'iOS' in r for p in d[r] if p['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot $PHONE && xcrun simctl bootstatus $PHONE -b > /dev/null
+          xcrun simctl install $PHONE build/Build/Products/Debug-iphonesimulator/PhotoCull.app
+          APP=com.paulsimion16.photocull
+          shot() { xcrun simctl io $PHONE screenshot "../out/$1.png" > /dev/null; }
+          xcrun simctl launch $PHONE $APP; sleep 12; shot 1-welcome; xcrun simctl terminate $PHONE $APP
+          SIMCTL_CHILD_CARD_PATH=/tmp/card xcrun simctl launch $PHONE $APP; sleep 10; shot 2-photos
+          mv /tmp/card /tmp/gone; sleep 6; shot 3-lost
+          mv /tmp/gone /tmp/card; sleep 6; shot 4-back; xcrun simctl terminate $PHONE $APP
+          for n in 0 1 41; do
+            SIMCTL_CHILD_CARD_PATH=/tmp/card SIMCTL_CHILD_OPEN_PHOTO=$n xcrun simctl launch $PHONE $APP; sleep 7; shot 5-photo-$n; xcrun simctl terminate $PHONE $APP
+          done
+      - name: Keep the results
+        if: always()
+        run: |
+          cd out && ls -la
+          git init -q -b ios-build && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Build of ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ios-build

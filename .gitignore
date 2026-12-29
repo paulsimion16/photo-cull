@@ -1,2 +1,5 @@
 data/
 __pycache__/
+ios/*.xcodeproj
+ios/PhotoCull/Info.plist
+ios/build/
