@@ -1,62 +1,40 @@
 # Photo Cull
 
-Go through an SD card full of RAW photos as fast as you can press a key, and import only the good ones.
+An app for going through the photos on an SD card. You press yes, maybe or no on each one, and at the end it
+imports all the yes photos into a folder. It runs on Windows, and there is an iPhone version that works without
+internet.
 
-Importing a whole card into an editor just to throw most of it away is slow. Photo Cull reads the card
-directly: one key marks a photo **yes**, **maybe** or **no**, and at the end all yes photos go into a new or
-existing folder. There is an app for Windows, and one for the iPhone that works without internet.
+![Marking a photo](docs/desktop.png)
 
-![Marking a photo in the Windows app](docs/desktop.png)
+## Why I made it
 
-## What it does
+I shoot RAW, and picking the good photos after a day out took way too long. Lightroom was slow at it, and the
+other apps I found were either complicated or cost money. I only wanted to see the photo, press a key and go
+to the next one, so I made my own.
 
-- Opens a card by itself and lets you choose whole days, a range or single photos
-- Shows Canon (CR3, CR2), Fuji (RAF) and Nikon (NEF) RAWs, and JPGs
-- Zooms to full size with a double-click, the wheel or a pinch
-- Develops the RAW itself on request: a quick version first, all pixels with one more key
-- Counts a RAW and its JPG as one photo, and imports them together
-- Only ever reads the card, and remembers your marks so you can carry on later
+Being fast was the most important thing. After that came working with all my cameras, which are a Canon, a Fuji
+and a Nikon.
 
-| Choosing photos | Importing |
-|---|---|
-| ![Choosing photos by day](docs/choose.png) | ![Importing into a folder](docs/import.png) |
+## What it can do
 
-The landscapes in the screenshots are generated.
+- pick a whole day from the card, a range of photos, or single ones
+- open RAW files from Canon (CR3, CR2), Fuji (RAF) and Nikon (NEF), and JPGs
+- zoom in to full size with a double-click, the mouse wheel or a pinch
+- develop the actual RAW when you want to see it, not only the camera's JPEG
+- treat a RAW and its JPG as one photo
+- import into a new folder or one you already have
 
-## How fast
+It never changes anything on the card, and it remembers what you marked if you close it halfway.
 
-Measured on a laptop with an Intel i5-1335U, reading at the speed of a slow card:
+![Choosing photos by day](docs/choose.png)
 
-| | Card speed | Time |
-|---|---|---|
-| Opening a folder with 3,661 photos | 25 MB/s | about 0.3 s |
-| Going to the next photo, 0.5 s on each | 60 MB/s | 3 to 19 ms |
-| First RAW (Canon, 24 megapixels) | 60 MB/s | 1.5 to 2.7 s |
-| Next RAW, 1.5 s on each | 60 MB/s | already there |
+![Importing](docs/import.png)
 
-## How it works
+(The landscapes are generated, I didn't want to put my own photos here.)
 
-**Reading as little as possible.** A CR3 file is about 30 MB, but its first few megabytes already hold a
-1620x1080 preview and a full-size JPEG. `formats.py` walks the structure of each format (ISO boxes for CR3,
-TIFF for CR2 and NEF, a header of its own for RAF) and reads only those byte ranges.
+## Running it
 
-**The photo on screen comes first.** The window asks for the current photo, then for the ones you are about
-to reach. Work for photos you have already passed is dropped, so skipping ahead does not build up a queue.
-
-**Developing RAWs.** The Windows RAW codec runs in hidden helper processes. To save power, Windows ran them
-about four times slower than a normal program (3.6 s instead of 0.9 s per photo), so the app opts them out of
-that. The next two RAWs are developed ahead, and the last three stay in memory for full quality.
-
-**Importing while you sort.** Photos marked yes are copied ahead in the background, so most of the import is
-done by the time you press Import. A photo gets its final name only once it is completely copied, and an
-existing photo is never overwritten.
-
-**The iPhone app** is one HTML file without dependencies. It reads the same RAW formats in JavaScript, keeps
-itself on the phone with a service worker, and saves photos through the Share menu.
-
-## Run it on Windows
-
-You need Python 3 (tested with 3.13), Chrome or Edge, and for the RAW view the free
+You need Python 3 (I use 3.13) and Chrome or Edge. To see the RAWs you also need the free
 [Raw Image Extension](https://apps.microsoft.com/detail/9nctdw2w1bh8) from the Microsoft Store.
 
 ```
@@ -64,50 +42,60 @@ pip install -r requirements.txt
 python photocull.pyw
 ```
 
-Put a card in and it opens by itself, or open any folder.
+If there is a card in the PC it opens by itself.
 
-| Key | Does |
+| Key | |
 |---|---|
-| Y or ↑ | Yes, next photo |
-| N or ↓ | No, next photo |
-| M | Maybe, next photo |
-| ← → | Previous / next (hold to scrub) |
-| Double-click, wheel, pinch | Zoom |
-| R | The RAW itself / the camera's JPEG |
-| F | Full quality, while looking at a RAW |
-| U | Remove the mark |
-| Ctrl+Z | Undo the last mark |
+| Y / N / M | yes, no, maybe |
+| ← → | previous, next |
+| R | show the RAW |
+| F | full quality RAW |
+| U | remove the mark |
+| Ctrl+Z | undo |
 
-## Put it on an iPhone
+## On the iPhone
 
-<img src="docs/phone.png" width="240" align="right" alt="The iPhone app">
+<img src="docs/phone.png" width="240" align="right" alt="The iPhone version">
 
-1. Open **https://paulsimion16.github.io/photo-cull/** in Safari.
-2. Tap Share, then Add to Home Screen.
-3. Open it from the Home Screen once. From then on it works without internet.
+Open https://paulsimion16.github.io/photo-cull/ in Safari, tap Share, then Add to Home Screen. Open it once from
+the Home Screen and after that it doesn't need internet anymore. The photos stay on your phone, nothing gets
+uploaded.
 
-The photos stay on the phone. Nothing is uploaded.
+Pick one day and not the whole card, because iOS first copies everything you select. It shows the JPEG that is
+inside the RAW, it can't develop the RAW. Saving goes through the Share menu, about 300 MB at a time.
 
-- iOS copies the photos you select to the phone before the app can see them, so choose a day, not the whole
-  card.
-- It shows the camera's JPEG from inside the RAW. It does not develop the RAW.
-- Photos are saved through the Share menu into any folder, about 300 MB at a time.
+So far I only tested this version in Chrome with a phone-sized screen, not on a real iPhone.
 
 <br clear="right">
 
-## Code
+## How it's so fast
 
-| File | Holds |
+A Canon RAW is around 30 MB, but there is already a small preview and a full-size JPEG near the start of the
+file. The app finds where they are and reads only that part. It also loads the next few photos while you look at
+the current one, and drops the ones you skipped.
+
+The RAWs were the hard part. Windows can decode them, but it took 3.6 seconds per photo when it should take 0.9.
+It turned out that Windows slows down programs that have no window to save power, and my decoder runs hidden in
+the background. Turning that off for the app fixed it.
+
+Photos you mark yes are already being copied while you keep going, so there isn't much left to do when you press
+Import.
+
+On my laptop (i5-1335U), with the card speed limited to 60 MB/s:
+
+| | |
 |---|---|
-| `photocull.pyw` | Start-up and the local server behind the window |
-| `library.py` | Scanning, reading, marks, copying ahead, import |
-| `formats.py` | Finding the pictures inside CR3, CR2, RAF, NEF and JPG files |
-| `raw.py` | Developing a RAW with the Windows codec |
-| `web/` | The window: plain JavaScript and canvas |
-| `phone/` | The iPhone app |
-| `tests/` | `python -m unittest discover tests` |
+| next photo | 3 to 19 ms |
+| first RAW | 1.5 to 2.7 s |
+| next RAW, if you look at each for 1.5 s | already loaded |
 
-## Tested with
+## The files
 
-Photos from a Canon EOS R50, a Fuji X-H1 and a Nikon D7000. The iPhone app has only been tested in Chrome with a
-phone-sized touch screen, not on an iPhone yet.
+- `photocull.pyw` starts the app and the small local server behind it
+- `library.py` reads the card, keeps the marks and does the import
+- `formats.py` finds the pictures inside the RAW files
+- `raw.py` develops the RAWs
+- `web/` is the window, `phone/` is the iPhone version
+- `python -m unittest discover tests` runs the tests
+
+I tested it with photos from a Canon EOS R50, a Fuji X-H1 and a Nikon D7000.
