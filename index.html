@@ -43,7 +43,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 
 /* First screen */
-#start { height: 100%; overflow-y: auto; display: grid; align-content: center; gap: 22px; padding: 24px; max-width: 480px; margin: auto; }
+#start { height: 100%; overflow-y: auto; display: grid; align-content: safe center; gap: 18px; padding: 24px; max-width: 480px; margin: auto; }
 #start h1 { font-size: 34px; line-height: 1.1; font-weight: 700; }
 #start ol { padding-left: 22px; display: grid; gap: 10px; }
 #start .button { min-height: 56px; font-size: 18px; }
@@ -121,14 +121,16 @@ progress::-webkit-progress-value { background: var(--yes); }
 <section id="start">
   <h1>Photo Cull</h1>
   <ol>
-    <li>Put the SD card in your phone with the adapter.</li>
-    <li>Tap Open SD card. If you don't see the card, tap Browse at the bottom until you get to Locations. It has the same name there as in Files.</li>
-    <li>Open DCIM and select the photos you want to go through. For a RAW and its JPG, select both.</li>
+    <li>Plug in the SD card.</li>
+    <li>Tap Open SD card. The card is in Browse, under Locations.</li>
+    <li>Open DCIM and select photos. For a RAW and its JPG, select both.</li>
   </ol>
   <!-- With image types here, iOS asks for Photo Library or Files first. This type opens Files right away, with every file selectable. -->
   <label class="button primary">Open SD card<input id="pickFirst" type="file" multiple accept="application/octet-stream"></label>
-  <p class="dim">Your phone copies what you select before it shows here, so one day of photos opens much sooner than the whole card. The photos stay on your phone and the card is not changed.</p>
-  <p class="dim">Card not in the list? Copy the photos to On My iPhone in the Files app, then select them from there.</p>
+  <label class="button" id="folderButton">Open a whole folder<input id="pickFolder" type="file" webkitdirectory></label>
+  <p id="copying" role="status" hidden>Your iPhone is copying the photos. They show up here when it's done.</p>
+  <p class="dim">Your iPhone copies the photos before they show here, so choose one day, not the whole card. The card is not changed.</p>
+  <p class="dim"><b>Card missing, or DCIM empty?</b> In the Files app, copy the photos from the card into a new folder in On My iPhone. Then tap Open a whole folder and choose that folder.</p>
   <p id="startError" class="error" role="alert"></p>
   <p id="offline" class="dim" role="status" hidden></p>
 </section>
@@ -386,6 +388,7 @@ function addFiles(files) {
   const have = new Set(photos.flatMap((p) => p.files.map((f) => `${f.name}|${f.size}`)));
   let other = 0;
   for (const file of files) {
+    if (file.name.startsWith(".")) continue; // the helper files a Mac leaves next to each photo
     if (!RAW.test(file.name) && !JPG.test(file.name)) { other++; continue; }
     if (have.has(`${file.name}|${file.size}`)) continue;
     have.add(`${file.name}|${file.size}`);
@@ -752,11 +755,12 @@ function renderTile(p) {
   tiles.get(p).dataset.look = `${markOf(p)}|${!!saved[p.key]}|${p.thumb}`;
 }
 
-let reading = Promise.resolve();
+let reading = Promise.resolve(), choosing = false;
 function take(input) {
   const files = [...input.files];
   input.value = "";
-  if (!files.length) return;
+  $("copying").hidden = true;
+  if (!files.length) { $("startError").textContent = "There are no photos in there."; return; }
   const other = addFiles(files);
   if (!photos.length) { $("startError").textContent = "None of those are Canon, Fuji or Nikon RAWs, or JPG photos."; return; }
   $("start").hidden = true;
@@ -765,7 +769,12 @@ function take(input) {
   show(cur || list.find((p) => !markOf(p)) || list[0]).then(() => { if (other) say(`${other} other file${other === 1 ? "" : "s"} left out`); });
   reading = reading.then(readThumbs);
 }
-$("pickFirst").onchange = () => take($("pickFirst"));
+for (const input of [$("pickFirst"), $("pickFolder")]) {
+  input.onchange = () => take(input);
+  input.onclick = () => { choosing = true; $("startError").textContent = ""; $("copying").hidden = false; };
+  input.oncancel = () => { choosing = false; $("copying").hidden = true; };
+}
+$("folderButton").hidden = !("webkitdirectory" in $("pickFolder"));
 $("pickMore").onchange = () => take($("pickMore"));
 new ResizeObserver(() => { if (cur && !$("viewer").hidden) show(cur); }).observe(stage);
 
@@ -1000,8 +1009,6 @@ if ("serviceWorker" in navigator) (async () => {
   const tell = (message) => { $("offline").textContent = message; $("offline").hidden = false; };
   // Show a newer version right away, unless photos are being chosen or are open already.
   const renew = () => { if (!photos.length && !choosing) location.reload(); };
-  let choosing = false;
-  $("pickFirst").addEventListener("click", () => { choosing = true; });
   navigator.serviceWorker.addEventListener("message", renew);
   if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", renew);
   try {
