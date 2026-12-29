@@ -1,0 +1,430 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project PhotoCull.xcodeproj -scheme PhotoCull -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    SDKROOT = iphoneos26.5
+
+2026-12-29 13:52:26.874 xcodebuild[1351:7220] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
+{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:32d271b173d69d1524629443371299c1b4c9f880, name:My Mac }
+{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
+{ platform:visionOS Simulator, arch:arm64, variant:Designed for [iPad,iPhone], id:0A8B5A05-473E-40AA-8581-CF4CA6507C93, OS:26.2, name:Apple Vision Pro }
+{ platform:visionOS Simulator, arch:arm64, variant:Designed for [iPad,iPhone], id:A83AB5E7-599C-475B-AB87-E62E63AE27C9, OS:26.4.1, name:Apple Vision Pro }
+{ platform:visionOS Simulator, arch:arm64, variant:Designed for [iPad,iPhone], id:7B5CA1FE-12DE-46A9-A94B-695C8B5A9EE3, OS:26.5, name:Apple Vision Pro }
+{ platform:iOS Simulator, arch:arm64, id:0BAF49C7-5DE3-4DE5-9503-7412C4D6B6D9, OS:26.2, name:iPad (A16) }
+{ platform:iOS Simulator, arch:x86_64, id:0BAF49C7-5DE3-4DE5-9503-7412C4D6B6D9, OS:26.2, name:iPad (A16) }
+{ platform:iOS Simulator, arch:arm64, id:1658FB41-C90F-4815-A05A-4DD5D1C9B9DE, OS:26.4.1, name:iPad (A16) }
+{ platform:iOS Simulator, arch:x86_64, id:1658FB41-C90F-4815-A05A-4DD5D1C9B9DE, OS:26.4.1, name:iPad (A16) }
+{ platform:iOS Simulator, arch:arm64, id:B162E23C-3E15-4C71-AEEE-BEE2161DE1D6, OS:26.5, name:iPad (A16) }
+{ platform:iOS Simulator, arch:x86_64, id:B162E23C-3E15-4C71-AEEE-BEE2161DE1D6, OS:26.5, name:iPad (A16) }
+{ platform:iOS Simulator, arch:arm64, id:DE5242E5-94C1-421C-8F4B-168FC0B70BB4, OS:26.2, name:iPad Air 11-inch (M3) }
+{ platform:iOS Simulator, arch:x86_64, id:DE5242E5-94C1-421C-8F4B-168FC0B70BB4, OS:26.2, name:iPad Air 11-inch (M3) }
+{ platform:iOS Simulator, arch:arm64, id:71EE1B96-899F-400E-ABEA-5035C295FC70, OS:26.4.1, name:iPad Air 11-inch (M4) }
+{ platform:iOS Simulator, arch:x86_64, id:71EE1B96-899F-400E-ABEA-5035C295FC70, OS:26.4.1, name:iPad Air 11-inch (M4) }
+{ platform:iOS Simulator, arch:arm64, id:BB674A5A-607E-47FD-9BFA-9830B6BE4534, OS:26.5, name:iPad Air 11-inch (M4) }
+{ platform:iOS Simulator, arch:x86_64, id:BB674A5A-607E-47FD-9BFA-9830B6BE4534, OS:26.5, name:iPad Air 11-inch (M4) }
+{ platform:iOS Simulator, arch:arm64, id:D2D091E3-4C6B-409F-B568-FF406E5AE898, OS:26.2, name:iPad Air 13-inch (M3) }
+{ platform:iOS Simulator, arch:x86_64, id:D2D091E3-4C6B-409F-B568-FF406E5AE898, OS:26.2, name:iPad Air 13-inch (M3) }
+{ platform:iOS Simulator, arch:arm64, id:5B1E02B2-F4CB-4D99-990C-10F6FEE8FA43, OS:26.4.1, name:iPad Air 13-inch (M4) }
+{ platform:iOS Simulator, arch:x86_64, id:5B1E02B2-F4CB-4D99-990C-10F6FEE8FA43, OS:26.4.1, name:iPad Air 13-inch (M4) }
+{ platform:iOS Simulator, arch:arm64, id:509F0A29-898E-4AF4-9C04-5331C4B2EE30, OS:26.5, name:iPad Air 13-inch (M4) }
+{ platform:iOS Simulator, arch:x86_64, id:509F0A29-898E-4AF4-9C04-5331C4B2EE30, OS:26.5, name:iPad Air 13-inch (M4) }
+{ platform:iOS Simulator, arch:arm64, id:2897D55B-D852-4AE1-B583-58719982232E, OS:26.2, name:iPad Pro 11-inch (M5) }
+{ platform:iOS Simulator, arch:x86_64, id:2897D55B-D852-4AE1-B583-58719982232E, OS:26.2, name:iPad Pro 11-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:411FBA9D-9BF5-44E5-A201-E88DF2BA7C73, OS:26.4.1, name:iPad Pro 11-inch (M5) }
+{ platform:iOS Simulator, arch:x86_64, id:411FBA9D-9BF5-44E5-A201-E88DF2BA7C73, OS:26.4.1, name:iPad Pro 11-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5, OS:26.5, name:iPad Pro 11-inch (M5) }
+{ platform:iOS Simulator, arch:x86_64, id:E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5, OS:26.5, name:iPad Pro 11-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:B7280DEA-8D5A-496C-B84F-F991F229C2BA, OS:26.2, name:iPad Pro 13-inch (M5) }
+{ platform:iOS Simulator, arch:x86_64, id:B7280DEA-8D5A-496C-B84F-F991F229C2BA, OS:26.2, name:iPad Pro 13-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:DA68B69B-3108-4305-BDA3-B1FDAE162398, OS:26.4.1, name:iPad Pro 13-inch (M5) }
+{ platform:iOS Simulator, arch:x86_64, id:DA68B69B-3108-4305-BDA3-B1FDAE162398, OS:26.4.1, name:iPad Pro 13-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:841ABD24-B6C9-421B-A1DA-AF75DFD7C874, OS:26.5, name:iPad Pro 13-inch (M5) }
+{ platform:iOS Simulator, arch:x86_64, id:841ABD24-B6C9-421B-A1DA-AF75DFD7C874, OS:26.5, name:iPad Pro 13-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:343DA99A-2BE9-4B14-ABDE-71E313ACE11F, OS:26.2, name:iPad mini (A17 Pro) }
+{ platform:iOS Simulator, arch:x86_64, id:343DA99A-2BE9-4B14-ABDE-71E313ACE11F, OS:26.2, name:iPad mini (A17 Pro) }
+{ platform:iOS Simulator, arch:arm64, id:DF189F80-41F7-43C9-99E1-93BF2AFDA36F, OS:26.4.1, name:iPad mini (A17 Pro) }
+{ platform:iOS Simulator, arch:x86_64, id:DF189F80-41F7-43C9-99E1-93BF2AFDA36F, OS:26.4.1, name:iPad mini (A17 Pro) }
+{ platform:iOS Simulator, arch:arm64, id:ED1E37F8-36C5-4898-8ABF-EE702F531759, OS:26.5, name:iPad mini (A17 Pro) }
+{ platform:iOS Simulator, arch:x86_64, id:ED1E37F8-36C5-4898-8ABF-EE702F531759, OS:26.5, name:iPad mini (A17 Pro) }
+{ platform:iOS Simulator, arch:arm64, id:9BCEBB3C-0C28-41F3-AB47-A863C2F4A483, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:9BCEBB3C-0C28-41F3-AB47-A863C2F4A483, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:arm64, id:8AE78EEB-4FA1-45F8-B224-9DD122CDDA18, OS:26.2, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:8AE78EEB-4FA1-45F8-B224-9DD122CDDA18, OS:26.2, name:iPhone 17 }
+{ platform:iOS Simulator, arch:arm64, id:6A1F4BAF-CA7C-40DC-94DF-F7EC156912F4, OS:26.4.1, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:6A1F4BAF-CA7C-40DC-94DF-F7EC156912F4, OS:26.4.1, name:iPhone 17 }
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:arm64, id:E532DC3C-15C7-4959-93EC-4FB8FC0D4585, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:E532DC3C-15C7-4959-93EC-4FB8FC0D4585, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:arm64, id:74815C59-F2D8-41E2-BEEC-1E9FF785356A, OS:26.4.1, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:74815C59-F2D8-41E2-BEEC-1E9FF785356A, OS:26.4.1, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:arm64, id:FE35E0E6-E9D0-43D9-B622-8DC82794E7D8, OS:26.2, name:iPhone 17 Pro Max }
+{ platform:iOS Simulator, arch:x86_64, id:FE35E0E6-E9D0-43D9-B622-8DC82794E7D8, OS:26.2, name:iPhone 17 Pro Max }
+{ platform:iOS Simulator, arch:arm64, id:20185151-E8A6-4B57-9FE6-C348195A2EB0, OS:26.4.1, name:iPhone 17 Pro Max }
+{ platform:iOS Simulator, arch:x86_64, id:20185151-E8A6-4B57-9FE6-C348195A2EB0, OS:26.4.1, name:iPhone 17 Pro Max }
+{ platform:iOS Simulator, arch:arm64, id:5BE88E82-DDE6-4997-8300-42700B0FD914, OS:26.5, name:iPhone 17 Pro Max }
+{ platform:iOS Simulator, arch:x86_64, id:5BE88E82-DDE6-4997-8300-42700B0FD914, OS:26.5, name:iPhone 17 Pro Max }
+{ platform:iOS Simulator, arch:arm64, id:0CB5E252-4DEF-4257-B57F-E18389ADE198, OS:26.4.1, name:iPhone 17e }
+{ platform:iOS Simulator, arch:x86_64, id:0CB5E252-4DEF-4257-B57F-E18389ADE198, OS:26.4.1, name:iPhone 17e }
+{ platform:iOS Simulator, arch:arm64, id:A1A70056-8531-4E08-904B-B405ED12AC34, OS:26.5, name:iPhone 17e }
+{ platform:iOS Simulator, arch:x86_64, id:A1A70056-8531-4E08-904B-B405ED12AC34, OS:26.5, name:iPhone 17e }
+{ platform:iOS Simulator, arch:arm64, id:16682C28-2453-4BAF-9691-5EC066D0EB9D, OS:26.2, name:iPhone Air }
+{ platform:iOS Simulator, arch:x86_64, id:16682C28-2453-4BAF-9691-5EC066D0EB9D, OS:26.2, name:iPhone Air }
+{ platform:iOS Simulator, arch:arm64, id:789839E7-CB1D-4DDE-8701-96FD8F0F6E4D, OS:26.4.1, name:iPhone Air }
+{ platform:iOS Simulator, arch:x86_64, id:789839E7-CB1D-4DDE-8701-96FD8F0F6E4D, OS:26.4.1, name:iPhone Air }
+{ platform:iOS Simulator, arch:arm64, id:6021438A-F2FE-4FAB-8823-F0743BA54C91, OS:26.5, name:iPhone Air }
+{ platform:iOS Simulator, arch:x86_64, id:6021438A-F2FE-4FAB-8823-F0743BA54C91, OS:26.5, name:iPhone Air }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'PhotoCull' in project 'PhotoCull' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 562e86500e3fb9f533297d6e778315a1
+Build description path: /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/XCBuildData/562e86500e3fb9f533297d6e778315a1.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/runner/work/photo-cull/photo-cull/ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+    cd /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/runner/work/photo-cull/photo-cull/ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products
+    cd /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull.xcodeproj
+    builtin-create-build-directory /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex
+    cd /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull.xcodeproj
+    builtin-create-build-directory /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos
+    cd /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull.xcodeproj
+    builtin-create-build-directory /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull-92c4a6716e54b48a96486e7220a03ac9-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull.xcodeproj
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull-92c4a6716e54b48a96486e7220a03ac9-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull.xcodeproj
+    builtin-create-build-directory /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull.xcodeproj
+    builtin-create-build-directory /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull.xcodeproj
+    builtin-create-build-directory /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull.hmap (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull.DependencyStaticMetadataFileList (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull.DependencyMetadataFileList (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-project-headers.hmap (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-own-target-headers.hmap (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-generated-files.hmap (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-all-target-headers.hmap (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-all-non-framework-target-headers.hmap (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull_const_extract_protocols.json (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.SwiftFileList (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.SwiftConstValuesFileList (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.LinkFileList (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull-OutputFileMap.json (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    write-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull-OutputFileMap.json
+
+MkDir /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    /bin/mkdir -p /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app
+
+MkDir /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_output/thinned (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    /bin/mkdir -p /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_output/thinned
+
+MkDir /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_output/unthinned (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    /bin/mkdir -p /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_output/unthinned
+
+GenerateAssetSymbols /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull/Assets.xcassets (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull/Assets.xcassets --compile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --minimum-deployment-target 16.0 --platform iphoneos --bundle-identifier com.paulsimion16.photocull --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull/Assets.xcassets (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull/Assets.xcassets --compile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --minimum-deployment-target 16.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver PhotoCull normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PhotoCull -O -whole-module-optimization @/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -module-cache-path /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/photo-cull/photo-cull/ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-generated-files.hmap -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-own-target-headers.hmap -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-project-headers.hmap -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull-Swift.h -working-directory /Users/runner/work/photo-cull/photo-cull/ios -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation PhotoCull normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PhotoCull -O -whole-module-optimization @/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -module-cache-path /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/photo-cull/photo-cull/ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-generated-files.hmap -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-own-target-headers.hmap -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-project-headers.hmap -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull-Swift.h -working-directory /Users/runner/work/photo-cull/photo-cull/ios -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_SwiftConcurrencyShims-8NHXFQGR5I26NRCOIZWH91JD9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_float-64SGAGHXV4WQJO546KRSLCKOQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_stdarg-C5N269SIT9MX7DHZJ7PO7ACK0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_AvailabilityInternal-4F5TPFY5FB2586P9AZS0UXR0R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/ptrauth-6LVWC0O5L11V17R9GAT158152.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/ptrcheck-EQPGBH1TWKH6ETFPORU3RI0SQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_stdbool-2MCE64JADY6S199983A11GX93.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_DarwinFoundation1-BYUK3TS0RB8TJ7ZWNLH8OO84E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/SwiftShims-9P31OTSMOYXZN4YHXRGN10CM0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_stddef-E8FZYGWJ6734KN466X1117PFP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_limits-8AD2GDE2J18ZBPO8MPR6E2MEA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/DeveloperToolsSupport-9LCA4XR084DIU06LR0G44D203.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_DarwinFoundation2-6DFGNF9KW7E19VHZX5BIAEWOT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_stdint-DIG98JSSQ2MV2JBJMFHLRTJ4X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_tgmath-7R2IN296QYRL6TQWT437CPEPK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/sys_types-BMG7F2MI1GRL6QKI9PM0YDQ7X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_intrinsics-CSMCED1GXPH620CDRBVH3O9P1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_stdatomic-8ITJT809PUSBT71VLMLD1FJ7S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_DarwinFoundation3-4Z5091RXZSC6MWH6OV7YC6K2X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_inttypes-67TRN42EJ40WL2YW61UVRJLQF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Darwin-EMTYM0WCTFCNB1L8MGWLFG3AC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/simd-6O4EAVALKPBNMDIE8FWF3HJ6G.pcm
+
+LinkAssetCatalog /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull/Assets.xcassets (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app --plist-output /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/Assets.car (in target 'PhotoCull' from project 'PhotoCull')
+note: Emplaced /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/AppIcon76x76@2x~ipad.png (in target 'PhotoCull' from project 'PhotoCull')
+note: Emplaced /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/AppIcon60x60@2x.png (in target 'PhotoCull' from project 'PhotoCull')
+
+ProcessInfoPlistFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/Info.plist /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull/Info.plist (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    builtin-infoPlistUtility /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/ObjectiveC-DJFPQCOSQO7M33KHN0ITTJVZL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/MachO-8LWZ5PX8TBGTDL7BYKEDBC23K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/os_object-2FGSWMTIM7K81VPT8QDKQ135G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/os_workgroup-81YDVTI119WVZSMXVCM4PD0MB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Dispatch-6V8AP679KM035GB4OJRQC2VMS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Spatial-BRV3XXC9X1FO2MQXSQ1FHV5D3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/XPC-E3QR0A6K47GF0ZTUSMNSVN5X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreFoundation-F0M8I52SU9SBNUVRFWPLK3F9X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/os-63M8VY1DRA6DXY7W3L8ZIZIKE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Security-BF9BTMAVLDEVE8GFM4GQW92M2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreGraphics-9NQ0NSP0UY3A6DJN7CHFDHI3U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CFNetwork-4XYQSST40N6MZ0PM4BI9QSGUG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Foundation-13A5SHBGVRRL8OTIEOFDJHNKN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreText-4U63SPYR61NKMSQ7JN2LOW9FS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/ImageIO-CFUUL48C8VGVYOUMQDKPBEFUE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/IOSurface-7SG4YWVX8214V66MRG81JNNVH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/UserNotifications-9OZ0JXVWV2XYMH8LVBLM0S1WR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Symbols-24EC0YXUMCKN21QDR8BIWF4K7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/UIUtilities-92HP3LRV1WBBIYUHUK2H43XR9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/FileProvider-5HJA8EW99ALXTZQ7JNKXCEWCT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Accessibility-4CCLQ0CQX84YUGDED1MY7F3B4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Metal-9OMUTG148JJ9XP3V8VJ862XVM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreData-581SRUR9NOSCPMGGP07IYETKJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/UniformTypeIdentifiers-5MXY0I96I0S8IUQ17BO08T7OR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/OSLog-5ZZK95V6MZH03GONJ1ND4BWX5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/OpenGLES-C45WFQWX64OBX6D2I0NYR73JC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreTransferable-E4YBNSS3TMCKM1LZEF1MN1RV3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/DataDetection-EVJ8P3POZX0HYICBWKNPVHOA8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreVideo-2ZPNHRHV08WJGKBJQHRY20CG6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/QuartzCore-8NNNKVXK7PP9BNI95WRMCP2KM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreImage-5O4QSHZVUAGJPPPLZZUBU1QI3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/SwiftUICore-7JATCM30HT3SFFCL0IB96R3U0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/UIKit-7I09NK0RYJEFBM3PORMMGWK7W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/SwiftUI-ANJ6IQ6WH4NXE4JC4ZNE4FU14.pcm
+
+SwiftCompile normal arm64 Compiling\ App.swift,\ Card.swift,\ Pictures.swift,\ Views.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull/App.swift /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull/Card.swift /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull/Pictures.swift /Users/runner/work/photo-cull/photo-cull/ios/PhotoCull/Views.swift /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_stdint-DIG98JSSQ2MV2JBJMFHLRTJ4X.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/DeveloperToolsSupport-9LCA4XR084DIU06LR0G44D203.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_float-64SGAGHXV4WQJO546KRSLCKOQ.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Accessibility-4CCLQ0CQX84YUGDED1MY7F3B4.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/DataDetection-EVJ8P3POZX0HYICBWKNPVHOA8.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Foundation-13A5SHBGVRRL8OTIEOFDJHNKN.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/os-63M8VY1DRA6DXY7W3L8ZIZIKE.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/sys_types-BMG7F2MI1GRL6QKI9PM0YDQ7X.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Symbols-24EC0YXUMCKN21QDR8BIWF4K7.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/IOSurface-7SG4YWVX8214V66MRG81JNNVH.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/SwiftShims-9P31OTSMOYXZN4YHXRGN10CM0.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreVideo-2ZPNHRHV08WJGKBJQHRY20CG6.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/UIUtilities-92HP3LRV1WBBIYUHUK2H43XR9.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Metal-9OMUTG148JJ9XP3V8VJ862XVM.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_DarwinFoundation1-BYUK3TS0RB8TJ7ZWNLH8OO84E.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Security-BF9BTMAVLDEVE8GFM4GQW92M2.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Spatial-BRV3XXC9X1FO2MQXSQ1FHV5D3.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/UniformTypeIdentifiers-5MXY0I96I0S8IUQ17BO08T7OR.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/FileProvider-5HJA8EW99ALXTZQ7JNKXCEWCT.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/OSLog-5ZZK95V6MZH03GONJ1ND4BWX5.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/os_workgroup-81YDVTI119WVZSMXVCM4PD0MB.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_intrinsics-CSMCED1GXPH620CDRBVH3O9P1.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/UIKit-7I09NK0RYJEFBM3PORMMGWK7W.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/ImageIO-CFUUL48C8VGVYOUMQDKPBEFUE.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_tgmath-7R2IN296QYRL6TQWT437CPEPK.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/XPC-E3QR0A6K47GF0ZTUSMNSVN5X.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Dispatch-6V8AP679KM035GB4OJRQC2VMS.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_SwiftConcurrencyShims-8NHXFQGR5I26NRCOIZWH91JD9.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/simd-6O4EAVALKPBNMDIE8FWF3HJ6G.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CFNetwork-4XYQSST40N6MZ0PM4BI9QSGUG.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_AvailabilityInternal-4F5TPFY5FB2586P9AZS0UXR0R.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreTransferable-E4YBNSS3TMCKM1LZEF1MN1RV3.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreFoundation-F0M8I52SU9SBNUVRFWPLK3F9X.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_stddef-E8FZYGWJ6734KN466X1117PFP.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_DarwinFoundation3-4Z5091RXZSC6MWH6OV7YC6K2X.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/SwiftUICore-7JATCM30HT3SFFCL0IB96R3U0.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_DarwinFoundation2-6DFGNF9KW7E19VHZX5BIAEWOT.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_limits-8AD2GDE2J18ZBPO8MPR6E2MEA.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/ptrcheck-EQPGBH1TWKH6ETFPORU3RI0SQ.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Darwin-EMTYM0WCTFCNB1L8MGWLFG3AC.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/os_object-2FGSWMTIM7K81VPT8QDKQ135G.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreGraphics-9NQ0NSP0UY3A6DJN7CHFDHI3U.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/ptrauth-6LVWC0O5L11V17R9GAT158152.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/SwiftUI-ANJ6IQ6WH4NXE4JC4ZNE4FU14.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/ObjectiveC-DJFPQCOSQO7M33KHN0ITTJVZL.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_stdarg-C5N269SIT9MX7DHZJ7PO7ACK0.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreData-581SRUR9NOSCPMGGP07IYETKJ.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/OpenGLES-C45WFQWX64OBX6D2I0NYR73JC.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreText-4U63SPYR61NKMSQ7JN2LOW9FS.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_stdbool-2MCE64JADY6S199983A11GX93.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_stdatomic-8ITJT809PUSBT71VLMLD1FJ7S.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/MachO-8LWZ5PX8TBGTDL7BYKEDBC23K.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/QuartzCore-8NNNKVXK7PP9BNI95WRMCP2KM.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/_Builtin_inttypes-67TRN42EJ40WL2YW61UVRJLQF.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/CoreImage-5O4QSHZVUAGJPPPLZZUBU1QI3.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/UserNotifications-9OZ0JXVWV2XYMH8LVBLM0S1WR.pcm /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull-dependencies-1.json (in target 'PhotoCull' from project 'PhotoCull')
+
+CompileSwift normal arm64 (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling App.swift, Card.swift, Pictures.swift, Views.swift, GeneratedAssetSymbols.swift (in target 'PhotoCull' from project 'PhotoCull')
+
+SwiftDriver\ Compilation\ Requirements PhotoCull normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PhotoCull -O -whole-module-optimization @/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -module-cache-path /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos -F /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/photo-cull/photo-cull/ios/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/photo-cull/photo-cull/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-generated-files.hmap -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-own-target-headers.hmap -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull-project-headers.hmap -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull-Swift.h -working-directory /Users/runner/work/photo-cull/photo-cull/ios -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources/PhotoCull-Swift.h /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull-Swift.h (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull-Swift.h -o /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/DerivedSources/PhotoCull-Swift.h
+
+Copy /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.swiftdoc (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.swiftdoc /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.swiftmodule (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.swiftmodule /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.abi.json (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.abi.json /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.swiftsourceinfo (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.swiftsourceinfo /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/PhotoCull normal (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos -F/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos -filelist /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.swiftmodule @/Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull-linker-args.resp -o /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/PhotoCull
+
+ExtractAppIntentsMetadata (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.of4fvn/Metal.xctoolchain --module-name PhotoCull --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.paulsimion16.photocull --output /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app --target-triple arm64-apple-ios16.0 --binary-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/PhotoCull --dependency-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull_dependency_info.dat --stringsdata-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.SwiftFileList --metadata-file-list /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/Objects-normal/arm64/PhotoCull.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-29 13:53:01.087 appintentsmetadataprocessor[2410:10563] Starting appintentsmetadataprocessor export
+2026-12-29 13:53:01.102 appintentsmetadataprocessor[2410:10563] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+GenerateDSYMFile /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app.dSYM /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/PhotoCull (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/PhotoCull -o /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app.dSYM
+
+CopySwiftLibs /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/PhotoCull --scan-folder /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/Frameworks --scan-folder /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/PlugIns --scan-folder /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/SystemExtensions --scan-folder /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.of4fvn/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/Info.plist --temp-dir-path /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/ssu --bundle-id com.paulsimion16.photocull --product-path /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app --extracted-metadata-path /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/Metadata.appintents --metadata-file-list /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Intermediates.noindex/PhotoCull.build/Release-iphoneos/PhotoCull.build/PhotoCull.DependencyMetadataFileList --source-file /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app/Info.plist --archive-ssu-assets
+2026-12-29 13:53:01.166 appintentsnltrainingprocessor[2412:10565] Parsing options for appintentsnltrainingprocessor
+2026-12-29 13:53:01.168 appintentsnltrainingprocessor[2412:10565] Starting AppIntents SSU YAML Generation
+2026-12-29 13:53:01.175 appintentsnltrainingprocessor[2412:10565] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app
+
+Validate /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    builtin-validationUtility /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app (in target 'PhotoCull' from project 'PhotoCull')
+    cd /Users/runner/work/photo-cull/photo-cull/ios
+    /usr/bin/touch -c /Users/runner/work/photo-cull/photo-cull/ios/build/Build/Products/Release-iphoneos/PhotoCull.app
+
+** BUILD SUCCEEDED **
+
