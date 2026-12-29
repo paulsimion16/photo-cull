@@ -1,0 +1,31 @@
+{
+  "name": "Photo Cull",
+  "iconURL": "https://paulsimion16.github.io/photo-cull/icon-512.png",
+  "website": "https://github.com/paulsimion16/photo-cull",
+  "apps": [
+    {
+      "name": "Photo Cull",
+      "bundleIdentifier": "com.paulsimion16.photocull",
+      "developerName": "paulsimion16",
+      "subtitle": "Go through the photos on an SD card.",
+      "localizedDescription": "Reads the photos straight from an SD card, without copying them to the iPhone first. This is a test version.",
+      "iconURL": "https://paulsimion16.github.io/photo-cull/icon-512.png",
+      "category": "photo-video",
+      "versions": [
+        {
+          "version": "0.1",
+          "buildVersion": "1",
+          "date": "2026-12-29",
+          "localizedDescription": "First test: opens the card and shows the photos.",
+          "downloadURL": "https://paulsimion16.github.io/photo-cull/ios/PhotoCull-0.1.ipa",
+          "size": 175168,
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ]
+}
