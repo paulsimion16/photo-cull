@@ -122,18 +122,20 @@ progress::-webkit-progress-value { background: var(--yes); }
   <h1>Photo Cull</h1>
   <ol>
     <li>Put the SD card in your phone with the adapter.</li>
-    <li>Tap Choose photos, then Choose File, and open the card.</li>
-    <li>Select the photos you want to go through. For a RAW and its JPG, select both.</li>
+    <li>Tap Open SD card. If you don't see the card, tap Browse at the bottom until you get to Locations. It has the same name there as in Files.</li>
+    <li>Open DCIM and select the photos you want to go through. For a RAW and its JPG, select both.</li>
   </ol>
-  <label class="button primary">Choose photos<input id="pickFirst" type="file" multiple accept="image/*,.cr3,.cr2,.raf,.nef"></label>
+  <!-- With image types here, iOS asks for Photo Library or Files first. This type opens Files right away, with every file selectable. -->
+  <label class="button primary">Open SD card<input id="pickFirst" type="file" multiple accept="application/octet-stream"></label>
   <p class="dim">Your phone copies what you select before it shows here, so one day of photos opens much sooner than the whole card. The photos stay on your phone and the card is not changed.</p>
+  <p class="dim">Card not in the list? Copy the photos to On My iPhone in the Files app, then select them from there.</p>
   <p id="startError" class="error" role="alert"></p>
   <p id="offline" class="dim" role="status" hidden></p>
 </section>
 
 <section id="viewer" hidden>
   <header>
-    <label class="button quiet" title="Add photos"><svg><use href="#i-add"/></svg><input id="pickMore" type="file" multiple accept="image/*,.cr3,.cr2,.raf,.nef" aria-label="Add photos"></label>
+    <label class="button quiet" title="Add photos"><svg><use href="#i-add"/></svg><input id="pickMore" type="file" multiple accept="application/octet-stream" aria-label="Add photos"></label>
     <div id="where"><div><span id="name"></span> <span id="count" class="dim"></span> <span id="tag" hidden><svg><use/></svg><span></span></span></div><div id="exif" class="dim"></div></div>
     <button id="save" class="primary" disabled>Save</button>
   </header>
@@ -996,6 +998,12 @@ $("ask").onsubmit = async (e) => {
 
 if ("serviceWorker" in navigator) (async () => {
   const tell = (message) => { $("offline").textContent = message; $("offline").hidden = false; };
+  // Show a newer version right away, unless photos are being chosen or are open already.
+  const renew = () => { if (!photos.length && !choosing) location.reload(); };
+  let choosing = false;
+  $("pickFirst").addEventListener("click", () => { choosing = true; });
+  navigator.serviceWorker.addEventListener("message", renew);
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", renew);
   try {
     await navigator.serviceWorker.register("sw.js");
     await navigator.serviceWorker.ready;

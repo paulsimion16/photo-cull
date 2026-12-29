@@ -18,12 +18,16 @@ self.addEventListener("fetch", (e) => {
   if (page) e.waitUntil(renew());
 });
 
-/** With internet, get a newer version for the next time the app opens. */
+/** With internet, get a newer version and tell the open app about it. */
 async function renew() {
   try {
     const res = await fetch("./", { cache: "no-cache" });
     // The sign-in page of a hotel or train Wi-Fi must not take the place of the app.
-    if (!res.ok || res.redirected || !(await res.clone().text()).includes("<title>Photo Cull</title>")) return;
-    await (await caches.open(CACHE)).put("./", res);
+    const text = await res.clone().text();
+    if (!res.ok || res.redirected || !text.includes("<title>Photo Cull</title>")) return;
+    const cache = await caches.open(CACHE), before = await (await cache.match("./"))?.text();
+    if (text === before) return;
+    await cache.put("./", res);
+    for (const client of await self.clients.matchAll()) client.postMessage("newer");
   } catch { /* no internet */ }
 }
