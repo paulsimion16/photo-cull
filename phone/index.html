@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photo Cull</title>
+<meta name="description" content="Go through the photos on an SD card, mark each one yes, maybe or no, and save the good ones. Works without internet.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#212121">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Photo Cull">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+/* Neutral greys only around the photo, so they don't tint how its colours look. */
+:root {
+  --bg: #161616; --panel: #212121; --raised: #2f2f2f; --line: #3d3d3d;
+  --text: #ececec; --dim: #a9a9a9;
+  --yes: #57b974; --maybe: #dcab3c; --no: #e0695f;
+}
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+body {
+  color-scheme: dark; margin: 0; height: 100vh; height: 100dvh; overflow: hidden;
+  background: var(--bg); color: var(--text);
+  font: 16px/1.45 -apple-system, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+h1, h2, p, ol { margin: 0; }
+.dim { color: var(--dim); }
+button, .button, input { font: inherit; color: inherit; }
+button, .button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px;
+  background: var(--raised); font-weight: 600; white-space: nowrap; cursor: pointer; touch-action: manipulation;
+}
+button:disabled { opacity: .4; }
+.primary { background: var(--text); color: #161616; }
+.quiet { background: none; font-weight: 500; }
+:focus-visible, .button:focus-within { outline: 2px solid #7db4ff; outline-offset: 2px; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+/* First screen */
+#start { height: 100%; overflow-y: auto; display: grid; align-content: center; gap: 22px; padding: 24px; max-width: 480px; margin: auto; }
+#start h1 { font-size: 34px; line-height: 1.1; font-weight: 700; }
+#start ol { padding-left: 22px; display: grid; gap: 10px; }
+#start .button { min-height: 56px; font-size: 18px; }
+
+/* Going through the photos */
+#viewer { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; }
+header { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: var(--panel); }
+header .button { padding: 0 12px; }
+#where { flex: 1; line-height: 1.25; font-variant-numeric: tabular-nums; }
+#where div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#name { font-weight: 600; }
+#exif { font-size: 13px; }
+#tag { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; padding: 0 7px 0 5px; border-radius: 6px; vertical-align: top; background: var(--c); color: #141414; font-size: 14px; line-height: 20px; font-weight: 600; }
+#tag svg { width: 13px; height: 13px; stroke-width: 2.8; }
+
+#stage { position: relative; overflow: hidden; touch-action: none; }
+#photo { position: absolute; transform-origin: 0 0; will-change: transform; }
+#photo img { position: absolute; pointer-events: none; max-width: none; }
+#corner { position: absolute; top: 0; right: 0; width: 84px; height: 84px; background: var(--c); color: #141414; clip-path: polygon(0 0, 100% 0, 100% 100%); transform-origin: 100% 0; pointer-events: none; }
+#corner svg { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; stroke-width: 2.4; }
+#note { position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 8px; background: rgb(0 0 0 / .72); font-size: 14px; pointer-events: none; }
+#empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; }
+
+/* The line under the photo stays in the colour of the answer given to it. */
+#tabs { display: flex; overflow-x: auto; background: var(--panel); border-top: 5px solid var(--c, var(--panel)); scrollbar-width: none; }
+#tabs button { flex: 1 0 auto; padding: 0 10px; background: none; color: var(--dim); font-weight: 500; font-size: 14px; border-radius: 0; gap: 5px; }
+#tabs button[aria-pressed=true] { color: var(--text); box-shadow: inset 0 -2px var(--text); }
+#tabs b { font-variant-numeric: tabular-nums; }
+
+#strip { display: flex; gap: 3px; height: 62px; padding: 3px; overflow-x: auto; background: var(--panel); scrollbar-width: none; }
+.tile { position: relative; flex: none; width: 56px; height: 56px; min-height: 0; padding: 0; border-radius: 5px; background: #1a1a1a; overflow: hidden; }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.tile.no img { opacity: .3; }
+.tile[aria-current=true]::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--text); border-radius: 5px; }
+.tile svg { position: absolute; right: 3px; bottom: 3px; width: 17px; height: 17px; padding: 3px; border-radius: 50%; background: var(--c); color: #141414; stroke-width: 3; }
+.tile .saved { right: auto; left: 3px; background: #d6d6d6; }
+
+#marks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); background: var(--panel); }
+#marks button { min-height: 58px; font-size: 17px; }
+#marks svg { color: var(--c); }
+#marks button[aria-pressed=true] { background: var(--c); color: #141414; }
+#marks button[aria-pressed=true] svg { color: inherit; }
+.yes { --c: var(--yes); } .maybe { --c: var(--maybe); } .no { --c: var(--no); }
+
+@media (max-height: 480px) { #strip, #exif { display: none; } #marks button { min-height: 44px; } }
+
+/* Saving */
+dialog { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 20px; border: 0; border-radius: 16px; background: #262626; color: var(--text); }
+dialog::backdrop { background: rgb(0 0 0 / .65); }
+dialog h2 { font-size: 22px; line-height: 1.2; }
+#ask, #run { display: grid; gap: 16px; }
+.field { display: grid; gap: 6px; }
+.field input { height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); width: 100%; -webkit-user-select: text; user-select: text; }
+.check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: #ececec; }
+.row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.error { color: #f0857c; }
+progress { width: 100%; height: 8px; appearance: none; border: 0; border-radius: 4px; overflow: hidden; background: var(--bg); }
+progress::-webkit-progress-bar { background: var(--bg); }
+progress::-webkit-progress-value { background: var(--yes); }
+#parts { display: grid; gap: 8px; }
+#after { display: grid; gap: 8px; padding-left: 22px; }
+</style>
+</head>
+<body>
+
+<svg hidden>
+  <symbol id="i-yes" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></symbol>
+  <symbol id="i-no" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-maybe" viewBox="0 0 16 16"><path d="M5.2 6A2.8 2.8 0 1 1 9 8.6c-.7.3-1 .8-1 1.5M8 12.6v.1"/></symbol>
+  <symbol id="i-saved" viewBox="0 0 16 16"><path d="M8 2.5v7M5 7l3 3 3-3M3 13h10"/></symbol>
+  <symbol id="i-add" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+</svg>
+
+<section id="start">
+  <h1>Photo Cull</h1>
+  <ol>
+    <li>Put the SD card in your phone with the adapter.</li>
+    <li>Tap Choose photos, then Choose File, and open the card.</li>
+    <li>Select the photos you want to go through. For a RAW and its JPG, select both.</li>
+  </ol>
+  <label class="button primary">Choose photos<input id="pickFirst" type="file" multiple accept="image/*,.cr3,.cr2,.raf,.nef"></label>
+  <p class="dim">Your phone copies what you select before it shows here, so one day of photos opens much sooner than the whole card. The photos stay on your phone and the card is not changed.</p>
+  <p id="startError" class="error" role="alert"></p>
+  <p id="offline" class="dim" role="status" hidden></p>
+</section>
+
+<section id="viewer" hidden>
+  <header>
+    <label class="button quiet" title="Add photos"><svg><use href="#i-add"/></svg><input id="pickMore" type="file" multiple accept="image/*,.cr3,.cr2,.raf,.nef" aria-label="Add photos"></label>
+    <div id="where"><div><span id="name"></span> <span id="count" class="dim"></span> <span id="tag" hidden><svg><use/></svg><span></span></span></div><div id="exif" class="dim"></div></div>
+    <button id="save" class="primary" disabled>Save</button>
+  </header>
+  <main id="stage">
+    <div id="photo"></div>
+    <div id="corner" hidden><svg><use/></svg></div>
+    <div id="note" hidden></div>
+    <div id="empty" hidden></div>
+  </main>
+  <nav id="tabs" aria-label="Show"></nav>
+  <div id="strip" aria-label="Photos"></div>
+  <div id="marks">
+    <button data-mark="no" class="no"><svg><use href="#i-no"/></svg>No</button>
+    <button data-mark="maybe" class="maybe"><svg><use href="#i-maybe"/></svg>Maybe</button>
+    <button data-mark="yes" class="yes"><svg><use href="#i-yes"/></svg>Yes</button>
+  </div>
+</section>
+
+<dialog id="dialog" aria-labelledby="title">
+  <form id="ask">
+    <div><h2 id="title"></h2><p id="size" class="dim"></p></div>
+    <label class="field" id="folderField"><span class="dim">Folder name</span><input id="folder" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="80"></label>
+    <div>
+      <label class="check" id="splitWrap"><input type="checkbox" id="split" checked>RAW and JPG in separate folders</label>
+      <label class="check" id="maybeWrap"><input type="checkbox" id="withMaybe"><span id="maybeText"></span></label>
+      <label class="check" id="againWrap"><input type="checkbox" id="again"><span id="againText"></span></label>
+    </div>
+    <p id="askError" class="error" role="alert"></p>
+    <div class="row"><button type="button" id="notYet" class="quiet">Not yet</button><button id="go" class="primary"></button></div>
+  </form>
+  <div id="run" hidden>
+    <h2 id="runTitle"></h2>
+    <progress id="bar" max="1" value="0"></progress>
+    <p id="shareCount" class="dim"></p>
+    <p id="shareHelp" hidden>In the menu that opens, choose <b>Save to Files</b> and pick a folder. Save Images puts them in Photos instead.</p>
+    <div id="parts"></div>
+    <ol id="after" hidden>
+      <li>Open the Files app and tap the zip, usually in Downloads. It opens as the folder <b id="afterName"></b>.</li>
+      <li>To add the photos to a folder you already have, select them there, tap Move and choose that folder.</li>
+      <li>Then delete the zip, so the photos don't take up space twice.</li>
+    </ol>
+    <p id="runError" class="error" role="alert"></p>
+    <div class="row"><button type="button" id="close" class="quiet">Close</button></div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+{
+const $ = (id) => document.getElementById(id);
+const RAW = /\.(cr3|cr2|raf|nef)$/i, JPG = /\.jpe?g$/i;
+const NAMES = { yes: "Yes", maybe: "Maybe", no: "No" };
+const icon = (name, cls = "") => `<svg class="${cls}"><use href="#i-${name}"/></svg>`;
+
+// ---- What is remembered on this phone --------------------------------------------
+
+function remembered(name) { try { return JSON.parse(localStorage.getItem(name)) || {}; } catch { return {}; } }
+function remember(name, value) { try { localStorage.setItem(name, JSON.stringify(value)); } catch { /* private tab: works without */ } }
+const marks = remembered("photocull-marks"), saved = remembered("photocull-saved");
+
+// ---- Finding the ready-made JPEGs inside a camera file ------------------------------
+// The same byte ranges as formats.py in the PC app. The RAW itself is never decoded here.
+
+const HEAD = 128 * 1024;
+const TYPE_SIZE = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+
+async function openReader(file) {
+  const head = new DataView(await file.slice(0, HEAD).arrayBuffer());
+  let near = new DataView(new ArrayBuffer(0)), nearAt = 0; // the last place read past the head
+  const read = async (offset, length) => {
+    if (offset + length <= head.byteLength) return new DataView(head.buffer, offset, length);
+    if (offset < nearAt || offset + length > nearAt + near.byteLength) {
+      near = new DataView(await file.slice(offset, offset + Math.max(length, 4096)).arrayBuffer());
+      nearAt = offset;
+    }
+    const at = offset - nearAt;
+    return new DataView(near.buffer, at, Math.max(0, Math.min(length, near.byteLength - at)));
+  };
+  read.size = file.size;
+  return read;
+}
+
+const text = (v, at, n) => { let s = ""; for (let i = 0; i < n && at + i < v.byteLength; i++) s += String.fromCharCode(v.getUint8(at + i)); return s; };
+
+async function openTiff(read, base) {
+  const h = await read(base, 8), le = h.getUint8(0) === 0x49;
+  return { read: (o, n) => read(base + o, n), le, first: h.getUint32(4, le), base };
+}
+
+async function readIfd({ read, le }, offset) {
+  const count = (await read(offset, 2)).getUint16(0, le);
+  const v = await read(offset + 2, count * 12 + 4), tags = {};
+  for (let i = 0; i < count; i++) {
+    const at = i * 12, tag = v.getUint16(at, le), type = v.getUint16(at + 2, le), n = v.getUint32(at + 4, le);
+    const length = (TYPE_SIZE[type] || 0) * n;
+    if (tag === 0x927c) tags[tag] = v.getUint32(at + 8, le); // the maker's own notes: only say where they are
+    if (tag === 0x927c || !length || length > 512) continue;
+    const d = length > 4 ? await read(v.getUint32(at + 8, le), length) : new DataView(v.buffer, v.byteOffset + at + 8, length);
+    if (type === 2) tags[tag] = text(d, 0, n).split("\0")[0].trim();
+    else if (type === 5 || type === 10) { const b = d.getUint32(4, le); tags[tag] = b ? d.getUint32(0, le) / b : 0; }
+    else if (type === 7 || type === 1) tags[tag] = d;
+    else if (tag === 0x14a) tags[tag] = Array.from({ length: n }, (_, k) => d.getUint32(k * 4, le));
+    else tags[tag] = type === 3 ? d.getUint16(0, le) : d.getUint32(0, le);
+  }
+  return [tags, v.getUint32(count * 12, le)];
+}
+
+function exifLine(t) {
+  const s = t[0x829a], f = t[0x829d];
+  return [s && (s < 0.3 ? `1/${Math.round(1 / s)}` : `${+s.toFixed(1)}s`), f && `f/${+f.toFixed(1)}`, t[0x8827] && `ISO ${t[0x8827]}`, t[0x920a] && `${Math.round(t[0x920a])}mm`].filter(Boolean).join("  ");
+}
+
+const upright = (t) => (t[0x112] >= 1 && t[0x112] <= 8 ? t[0x112] : 1);
+
+async function* boxes(read, start, end) {
+  for (let pos = start; pos + 8 <= end;) {
+    const h = await read(pos, 16);
+    if (h.byteLength < 16) return;
+    let size = h.getUint32(0), body = pos + 8;
+    if (size === 1) { size = Number(h.getBigUint64(8)); body = pos + 16; } else if (size === 0) size = end - pos;
+    if (size < 8) return;
+    yield [text(h, 4, 4), body, pos + size];
+    pos += size;
+  }
+}
+
+async function parseCr3(read, size) {
+  const info = { turn: 1 };
+  for await (const [kind, body, end] of boxes(read, 0, size)) {
+    if (kind === "mdat") break;
+    if (kind === "uuid" && (await read(body, 4)).getUint32(0) === 0xeaf42b5e) {
+      const b = await read(body + 24, 24);
+      if (text(b, 4, 4) === "PRVW") info.preview = [body + 48, b.getUint32(20)];
+    }
+    if (kind !== "moov") continue;
+    let track = null;
+    for await (const [k, b, e] of boxes(read, body, end)) {
+      if (k === "uuid" && (await read(b, 4)).getUint32(0) === 0x85c0b687) {
+        for await (const [name, b2, e2] of boxes(read, b + 16, e)) {
+          if (name === "THMB") {
+            const d = await read(b2, 32);
+            for (let i = 0; i < 31; i++) if (d.getUint16(i) === 0xffd8) { info.thumb = [b2 + i, e2 - b2 - i]; break; }
+          } else if (name === "CMT1" || name === "CMT2") {
+            const tiff = await openTiff(read, b2), [t] = await readIfd(tiff, tiff.first);
+            if (name === "CMT1") info.turn = upright(t); else info.exif = exifLine(t);
+          }
+        }
+      } else if (k === "trak" && !track) await sample(read, b, e, track = {});
+    }
+    // The first track is always the full-size JPEG.
+    if (track?.offset && track.size && (await read(track.offset, 2)).getUint16(0) === 0xffd8) info.full = [track.offset, track.size];
+  }
+  info.previewTurn = info.fullTurn = info.turn;
+  return info;
+}
+
+async function sample(read, start, end, found) {
+  for await (const [kind, body, stop] of boxes(read, start, end)) {
+    if (["trak", "mdia", "minf", "stbl"].includes(kind)) await sample(read, body, stop, found);
+    else if (kind === "stsz") { const d = await read(body + 4, 12); if (d.getUint32(4)) found.size = d.getUint32(0) || d.getUint32(8); }
+    else if (kind === "co64") found.offset = Number((await read(body + 8, 8)).getBigUint64(0));
+    else if (kind === "stco") found.offset = (await read(body + 8, 4)).getUint32(0);
+  }
+}
+
+async function parseCr2(read) {
+  const tiff = await openTiff(read, 0), [t, next] = await readIfd(tiff, tiff.first);
+  const info = { turn: upright(t) };
+  info.fullTurn = info.previewTurn = info.turn;
+  if (t[0x111] && t[0x117]) info.full = [t[0x111], t[0x117]];
+  if (t[0x8769]) info.exif = exifLine((await readIfd(tiff, t[0x8769]))[0]);
+  if (next) { const [u] = await readIfd(tiff, next); if (u[0x201] && u[0x202]) info.thumb = [u[0x201], u[0x202]]; }
+  return info;
+}
+
+async function parseJpg(read, start, length) {
+  // Safari turns whole JPGs the right way up itself, so fullTurn stays 1.
+  const info = { turn: 1, fullTurn: 1, previewTurn: 1, full: [start, length] };
+  for (let pos = start + 2; ;) {
+    const m = await read(pos, 4);
+    if (m.byteLength < 4 || m.getUint8(0) !== 0xff || [0xda, 0xd9].includes(m.getUint8(1))) return info;
+    const marker = m.getUint8(1), body = pos + 4;
+    if (marker === 0xe1 && text(await read(body, 6), 0, 4) === "Exif") {
+      const tiff = await openTiff(read, body + 6), [t, next] = await readIfd(tiff, tiff.first);
+      info.turn = upright(t);
+      if (t[0x8769]) info.exif = exifLine((await readIfd(tiff, t[0x8769]))[0]);
+      if (next) { const [u] = await readIfd(tiff, next); if (u[0x201] && u[0x202]) info.thumb = [tiff.base + u[0x201], u[0x202]]; }
+    } else if (marker === 0xe2 && text(await read(body, 4), 0, 3) === "MPF") {
+      // A JPG saved again by another program can still list copies that it no longer holds.
+      const tiff = await openTiff(read, body + 4), [t] = await readIfd(tiff, tiff.first), d = t[0xb002];
+      if (d?.byteLength >= 32) {
+        // Smaller copies follow the main image. Take the largest.
+        let size = 0, offset = 0;
+        for (let i = 16; i + 16 <= d.byteLength; i += 16) if (d.getUint32(i + 4, tiff.le) > size) { size = d.getUint32(i + 4, tiff.le); offset = d.getUint32(i + 8, tiff.le); }
+        if (size && offset && tiff.base + offset + size <= read.size) { info.preview = [tiff.base + offset, size]; info.previewTurn = info.turn; }
+      }
+    } else if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      const d = await read(body + 1, 4);
+      info.long = Math.max(d.getUint16(0), d.getUint16(2));
+    }
+    pos += 2 + m.getUint16(2);
+  }
+}
+
+async function parseNef(read) {
+  const tiff = await openTiff(read, 0), [t] = await readIfd(tiff, tiff.first);
+  const info = { turn: upright(t) }, jpegs = [];
+  info.fullTurn = info.previewTurn = info.turn;
+  let sensor = 0;
+  for (const offset of t[0x14a] || []) {
+    const [u] = await readIfd(tiff, offset);
+    if (u[0x201] && u[0x202]) jpegs.push({ span: [u[0x201], u[0x202]], long: (await parseJpg(read, u[0x201], u[0x202])).long || 0 });
+    else sensor = Math.max(sensor, u[0x100] || 0, u[0x101] || 0);
+  }
+  jpegs.sort((a, b) => b.long - a.long);
+  info.full = jpegs[0]?.span;
+  info.preview = jpegs.find((j) => j.long >= 1400 && j.long <= 2600)?.span;
+  info.soft = !!jpegs.length && jpegs[0].long < 0.8 * sensor;
+  if (!t[0x8769]) return info;
+  const [exif] = await readIfd(tiff, t[0x8769]), notes = exif[0x927c];
+  info.exif = exifLine(exif);
+  if (notes && text(await read(notes, 6), 0, 5) === "Nikon") { // these notes are a TIFF of their own, with a small JPEG
+    const own = await openTiff(read, notes + 10), [n] = await readIfd(own, own.first), small = n[0x11] ? (await readIfd(own, n[0x11]))[0] : {};
+    if (small[0x201] && small[0x202]) info.thumb = [own.base + small[0x201], small[0x202]];
+  }
+  return info;
+}
+
+async function parse(file) {
+  const read = await openReader(file);
+  if (/\.cr3$/i.test(file.name)) return parseCr3(read, file.size);
+  if (/\.cr2$/i.test(file.name)) return parseCr2(read);
+  if (/\.nef$/i.test(file.name)) return parseNef(read);
+  if (!/\.raf$/i.test(file.name)) return parseJpg(read, 0, file.size);
+  const h = await read(0, 100);
+  if (text(h, 0, 15) !== "FUJIFILMCCD-RAW") throw new Error("Not a Fuji RAW");
+  const info = await parseJpg(read, h.getUint32(84), h.getUint32(88));
+  info.soft = info.long <= 2600; // some Fuji bodies only put a small JPEG in the RAW
+  return info;
+}
+
+// ---- The photos ------------------------------------------------------------------------
+
+const photos = []; // {id, name, files (RAW first), key, info}
+let list = [], cur = null, tab = "all";
+
+function addFiles(files) {
+  const have = new Set(photos.flatMap((p) => p.files.map((f) => `${f.name}|${f.size}`)));
+  let other = 0;
+  for (const file of files) {
+    if (!RAW.test(file.name) && !JPG.test(file.name)) { other++; continue; }
+    if (have.has(`${file.name}|${file.size}`)) continue;
+    have.add(`${file.name}|${file.size}`);
+    const name = file.name.replace(/\.[^.]+$/, ""), raw = RAW.test(file.name);
+    // A RAW and a JPG with the same name are one photo.
+    const pair = photos.find((p) => p.name.toUpperCase() === name.toUpperCase() && p.files.length === 1 && RAW.test(p.files[0].name) !== raw);
+    if (pair) { raw ? pair.files.unshift(file) : pair.files.push(file); pair.info = null; }
+    else photos.push({ name, files: [file] });
+  }
+  photos.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
+  photos.forEach((p, i) => { p.id = i; p.key = `${p.files[0].name.toUpperCase()}|${p.files[0].size}`; });
+  return other;
+}
+
+const bytes = (p) => p.files.reduce((n, f) => n + f.size, 0);
+const markOf = (p) => marks[p.key] || null;
+const inTab = (p, t) => t === "all" || (t === "unmarked" ? !markOf(p) : markOf(p) === t);
+
+async function infoOf(p) {
+  return p.info ||= await (async () => {
+    const [main, jpg] = p.files;
+    const info = await parse(main).catch(() => (JPG.test(main.name) ? { full: [0, main.size], fullTurn: 1, turn: 1 } : { turn: 1 }));
+    info.file = info.fullFile = main;
+    if (jpg && (info.soft || !info.full)) Object.assign(info, { fullFile: jpg, full: [0, jpg.size], fullTurn: 1 });
+    if (!info.preview && info.soft && jpg) { const i = await parse(jpg).catch(() => ({})); if (i.preview) Object.assign(info, { file: jpg, preview: i.preview, previewTurn: i.previewTurn }); }
+    return info;
+  })();
+}
+
+const cut = (file, [offset, length]) => file.slice(offset, offset + length, "image/jpeg");
+
+// ---- Loading pictures ---------------------------------------------------------------------
+// The photo on screen first, then its neighbours. Full size only once zoomed in.
+
+const pictures = new Map(); // "12:preview" -> promise of {img, turn}
+
+function picture(p, kind) {
+  const key = `${p.key}:${kind}`;
+  if (!pictures.has(key)) pictures.set(key, (async () => {
+    const info = await infoOf(p);
+    const small = kind === "preview" && info.preview;
+    if (!small && !info.full) throw new Error(`${p.files[0].name} has no picture inside that can be shown`);
+    const img = new Image();
+    img.src = URL.createObjectURL(small ? cut(info.file, info.preview) : cut(info.fullFile, info.full));
+    try { await img.decode(); } catch { throw new Error(`${p.name} could not be shown`); }
+    return { img, turn: small ? info.previewTurn : info.fullTurn };
+  })());
+  return pictures.get(key);
+}
+
+function tidy(keep) {
+  for (const [key, waiting] of pictures) {
+    if (keep.has(key)) continue;
+    pictures.delete(key);
+    waiting.then(({ img }) => { URL.revokeObjectURL(img.src); img.removeAttribute("src"); }, () => {});
+  }
+}
+
+/** Load ahead, and let go of what is far away. */
+async function loadAround(p, dir) {
+  const pos = list.indexOf(p), keep = new Set([`${p.key}:preview`, `${p.key}:full`]);
+  const near = [1, 2, -1, 3].map((n) => list[pos + n * dir]).filter(Boolean);
+  for (const q of near) keep.add(`${q.key}:preview`);
+  tidy(keep);
+  for (const q of near) {
+    if (cur !== p) return;
+    await picture(q, "preview").catch(() => {});
+  }
+}
+
+// ---- Showing one photo -----------------------------------------------------------------------
+
+const stage = $("stage"), box = $("photo");
+let view = { s: 1, x: 0, y: 0 }, size = { w: 0, h: 0, most: 4 }, dir = 1;
+
+/** Lay an image over the photo's box, turned the right way up. */
+function lay({ img, turn }) {
+  const swap = turn >= 5, w = swap ? size.h : size.w, h = swap ? size.w : size.h;
+  const flip = [2, 4, 5, 7].includes(turn) ? " scaleX(-1)" : "";
+  const angle = { 3: 180, 4: 180, 5: 270, 6: 90, 7: 90, 8: 270 }[turn] || 0;
+  Object.assign(img.style, { width: w + "px", height: h + "px", left: (size.w - w) / 2 + "px", top: (size.h - h) / 2 + "px", transform: `rotate(${angle}deg)${flip}` });
+  img.alt = "";
+  box.append(img);
+}
+
+async function show(p) {
+  cur = p;
+  // Coming back to a marked photo shows its corner again. In the Yes, Maybe and No tabs it would say nothing new.
+  showCorner(!!p && !!markOf(p) && !NAMES[tab]);
+  view = { s: 1, x: 0, y: 0 };
+  render();
+  if (!p) { box.replaceChildren(); return; }
+  try {
+    const pic = await picture(p, "preview");
+    if (cur !== p) return;
+    const { naturalWidth: a, naturalHeight: b } = pic.img, [w, h] = pic.turn >= 5 ? [b, a] : [a, b];
+    const fit = Math.min(stage.clientWidth / w, stage.clientHeight / h);
+    size = { w: w * fit, h: h * fit, most: 6 };
+    Object.assign(box.style, { width: size.w + "px", height: size.h + "px" });
+    box.replaceChildren();
+    lay(pic);
+    place();
+    say("");
+  } catch (err) {
+    if (cur !== p) return;
+    box.replaceChildren();
+    say(err.message);
+  }
+  loadAround(p, dir);
+}
+
+function say(message) { $("note").textContent = message; $("note").hidden = !message; }
+
+function place(extra = 0) {
+  // Centred when smaller than the screen, otherwise kept from being dragged out of it.
+  const hold = (pos, full, room) => (full <= room ? (room - full) / 2 : Math.min(0, Math.max(room - full, pos)));
+  view.x = hold(view.x, size.w * view.s, stage.clientWidth);
+  view.y = hold(view.y, size.h * view.s, stage.clientHeight);
+  box.style.transform = `translate(${view.x + extra}px, ${view.y}px) scale(${view.s})`;
+  const corner = $("corner"), mark = cur && markOf(cur);
+  corner.hidden = !mark || !cornerOn;
+  corner.className = mark || "";
+  corner.style.right = Math.max(0, stage.clientWidth - view.x - size.w * view.s) + "px";
+  corner.style.top = Math.max(0, view.y) + "px";
+  if (mark) corner.querySelector("use").setAttribute("href", `#i-${mark}`);
+}
+
+async function sharpen() {
+  const p = cur;
+  if (!p || view.s < 1.3) { if (p) say(""); return; }
+  const waiting = setTimeout(() => { if (cur === p && view.s > 1) say("Loading full size…"); }, 250);
+  try {
+    if ((await infoOf(p)).preview) { // otherwise the full size is already on screen
+      const pic = await picture(p, "full");
+      if (cur === p && !pic.img.isConnected) lay(pic);
+    }
+    if (cur === p) say((await infoOf(p)).soft && p.files.length < 2 ? "This RAW only has a small picture inside" : "");
+  } catch (err) { if (cur === p) say(err.message); }
+  clearTimeout(waiting);
+}
+
+/** Zoom so the photo point under (px, py) stays there. */
+function zoomTo(s, px, py) {
+  s = Math.min(size.most, Math.max(1, s));
+  const k = s / view.s;
+  view = { s, x: px - (px - view.x) * k, y: py - (py - view.y) * k };
+  place();
+}
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let anim = 0;
+function glide(step, time, done) {
+  cancelAnimationFrame(anim);
+  const from = performance.now();
+  const frame = (now) => {
+    const t = calm.matches ? 1 : Math.min(1, Math.max(0, now - from) / time);
+    step(1 - (1 - t) ** 3);
+    if (t < 1) anim = requestAnimationFrame(frame); else done?.();
+  };
+  anim = requestAnimationFrame(frame);
+}
+
+// ---- Fingers ----------------------------------------------------------------------------------
+// One finger swipes to the next photo, or moves around while zoomed in. Two fingers zoom.
+
+const fingers = new Map();
+let grip = null, tap = null;
+
+const middle = () => {
+  const [a, b = a] = [...fingers.values()];
+  return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, spread: Math.hypot(a.x - b.x, a.y - b.y) };
+};
+const at = (e) => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+
+stage.addEventListener("pointerdown", (e) => {
+  if (!cur || e.target.closest("button")) return;
+  finishMark();
+  cancelAnimationFrame(anim);
+  stage.setPointerCapture(e.pointerId);
+  fingers.set(e.pointerId, at(e));
+  grip = { ...middle(), view: { ...view }, time: performance.now(), moved: grip?.moved || fingers.size > 1, dx: 0 };
+});
+stage.addEventListener("pointermove", (e) => {
+  if (!fingers.has(e.pointerId) || !grip) return;
+  fingers.set(e.pointerId, at(e));
+  const m = middle(), dx = m.x - grip.x, dy = m.y - grip.y;
+  if (!grip.moved && Math.hypot(dx, dy) < 8) return;
+  grip.moved = true;
+  if (fingers.size > 1 && grip.spread) {
+    view = { ...grip.view, x: grip.view.x + dx, y: grip.view.y + dy };
+    zoomTo(grip.view.s * m.spread / grip.spread, m.x, m.y);
+  } else if (view.s > 1) {
+    view = { ...view, x: grip.view.x + dx, y: grip.view.y + dy };
+    place();
+  } else place(grip.dx = dx);
+});
+function lift(e) {
+  if (!fingers.delete(e.pointerId) || !grip) return;
+  if (fingers.size) { grip = { ...middle(), view: { ...view }, time: 0, moved: true, dx: 0 }; return; }
+  const { dx, moved, time } = grip, now = performance.now(), p = at(e);
+  grip = null;
+  if (!moved && e.type === "pointerup") {
+    if (tap && now - tap.time < 320 && Math.hypot(p.x - tap.x, p.y - tap.y) < 40) { tap = null; doubleTap(p); }
+    else tap = { ...p, time: now };
+    return;
+  }
+  if (view.s > 1) { sharpen(); return; }
+  const far = Math.abs(dx) > stage.clientWidth * 0.22 || (Math.abs(dx) > 30 && Math.abs(dx) / (now - time) > 0.4);
+  const next = far && list[list.indexOf(cur) + (dx < 0 ? 1 : -1)];
+  if (next) glide((t) => place(dx + (Math.sign(dx) * stage.clientWidth - dx) * t), 110, () => { dir = dx < 0 ? 1 : -1; show(next); });
+  else if (dx) glide((t) => place(dx * (1 - t)), 160);
+}
+stage.addEventListener("pointerup", lift);
+stage.addEventListener("pointercancel", lift);
+stage.addEventListener("wheel", (e) => { e.preventDefault(); if (cur) { const p = at(e); zoomTo(view.s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0022)), p.x, p.y); sharpen(); } }, { passive: false });
+
+function doubleTap(p) {
+  const from = view.s, to = from > 1 ? 1 : 3;
+  glide((t) => zoomTo(from * (to / from) ** t, p.x, p.y), 160, sharpen);
+}
+
+// ---- Yes, maybe, no ----------------------------------------------------------------------------
+
+let moveOn = null; // the step to the next photo, during the first moment after marking
+let cornerOn = false, cornerTimer = 0;
+
+/** The corner mark covers part of the photo, so it only shows for 2 seconds. */
+function showCorner(on) {
+  const corner = $("corner");
+  clearTimeout(cornerTimer);
+  corner.getAnimations().forEach((a) => a.cancel());
+  cornerOn = on;
+  if (!on) corner.hidden = true;
+  else cornerTimer = setTimeout(() => {
+    corner.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: "forwards" }).onfinish = () => { cornerOn = false; corner.hidden = true; };
+  }, 2000);
+}
+
+function finishMark() {
+  if (!moveOn) return;
+  clearTimeout(moveOn.timer);
+  const { step } = moveOn;
+  moveOn = null;
+  step();
+}
+
+function mark(value) {
+  finishMark();
+  const p = cur;
+  if (!p) return;
+  const next = list[list.indexOf(p) + 1];
+  if (markOf(p) === value) { // tapping the same answer again takes it back
+    delete marks[p.key];
+    remember("photocull-marks", marks);
+    refilter();
+    return show(list.includes(p) ? p : next || list.at(-1) || null);
+  }
+  marks[p.key] = value;
+  remember("photocull-marks", marks);
+  if (value === "yes") p.files.forEach(checksum); // so that saving is quick later
+  render();
+  showCorner(true);
+  place();
+  if (!calm.matches) $("corner").animate([{ scale: 0.2 }, { scale: 1.12, offset: 0.7 }, { scale: 1 }], { duration: 130, easing: "ease-out" });
+  moveOn = {
+    timer: setTimeout(finishMark, 220),
+    step: () => { dir = 1; refilter(); show(next || (list.includes(p) ? p : list.at(-1)) || null); if (!next && list.length) say("That was the last photo"); },
+  };
+}
+document.querySelectorAll("[data-mark]").forEach((b) => { b.onclick = () => mark(b.dataset.mark); });
+document.addEventListener("keydown", (e) => {
+  if ($("dialog").open || $("viewer").hidden || e.repeat && !e.key.startsWith("Arrow")) return;
+  const value = { y: "yes", n: "no", m: "maybe" }[e.key.toLowerCase()], step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (value) mark(value);
+  else if (step) { finishMark(); const next = list[list.indexOf(cur) + step]; if (next) { dir = step; show(next); } }
+});
+
+// ---- Around the photo -----------------------------------------------------------------------------
+
+function refilter() { list = photos.filter((p) => inTab(p, tab)); }
+
+function render() {
+  $("tabs").replaceChildren(...[["all", "All"], ["unmarked", "Not marked"], ["yes", "Yes"], ["maybe", "Maybe"], ["no", "No"]].map(([t, label]) => {
+    const b = document.createElement("button");
+    b.append(label, Object.assign(document.createElement("b"), { textContent: photos.filter((p) => inTab(p, t)).length }));
+    b.setAttribute("aria-pressed", tab === t);
+    b.onclick = () => { finishMark(); tab = t; refilter(); show(list.includes(cur) ? cur : list[0] || null); };
+    return b;
+  }));
+  $("name").textContent = cur?.name || "";
+  $("count").textContent = cur ? `${list.indexOf(cur) + 1} of ${list.length}` : "";
+  const answer = cur && markOf(cur), tag = $("tag");
+  $("tabs").className = tag.className = answer || "";
+  tag.hidden = !answer;
+  tag.lastChild.textContent = NAMES[answer] || "";
+  if (answer) tag.querySelector("use").setAttribute("href", `#i-${answer}`);
+  const kinds = cur?.files.map((f) => f.name.split(".").pop().toUpperCase()).join(" + ");
+  $("exif").textContent = cur ? [cur.info?.exif, kinds].filter(Boolean).join("  ") : "";
+  document.querySelectorAll("[data-mark]").forEach((b) => { b.setAttribute("aria-pressed", !!cur && markOf(cur) === b.dataset.mark); b.disabled = !cur; });
+  const n = photos.filter((p) => markOf(p) === "yes" && !saved[p.key]).length;
+  $("save").textContent = n ? `Save ${n}` : "Save";
+  $("save").disabled = !photos.some((p) => ["yes", "maybe"].includes(markOf(p)));
+  $("empty").hidden = !!cur;
+  if (!cur) {
+    const all = Object.assign(document.createElement("button"), { textContent: "Show all", onclick: () => { tab = "all"; refilter(); show(list[0] || null); } });
+    $("empty").replaceChildren(tab === "unmarked" ? "Every photo is marked." : `No photos marked ${(NAMES[tab] || "").toLowerCase()} yet.`, all);
+    $("corner").hidden = true;
+    say("");
+  }
+  renderStrip();
+}
+
+const strip = $("strip"), tiles = new Map();
+
+function renderStrip() {
+  const wanted = list.map((p) => {
+    let el = tiles.get(p);
+    if (!el) {
+      el = document.createElement("button");
+      el.onclick = () => { finishMark(); dir = Math.sign(p.id - (cur?.id ?? 0)) || 1; show(p); };
+      tiles.set(p, el);
+    }
+    const look = `${markOf(p)}|${!!saved[p.key]}|${p.thumb || ""}`;
+    if (el.dataset.look !== look) {
+      el.dataset.look = look;
+      el.className = `tile ${markOf(p) || ""}`;
+      el.ariaLabel = p.name;
+      el.innerHTML = (p.thumb ? `<img alt="" src="${p.thumb}" style="transform:${p.thumbTurn}">` : "") + (markOf(p) ? icon(markOf(p)) : "") + (saved[p.key] ? icon("saved", "saved") : "");
+    }
+    el.setAttribute("aria-current", p === cur);
+    return el;
+  });
+  if (wanted.length !== strip.childElementCount || wanted.some((el, i) => strip.children[i] !== el)) strip.replaceChildren(...wanted);
+  const el = tiles.get(cur);
+  if (el?.isConnected) strip.scrollLeft = el.offsetLeft - strip.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2;
+}
+
+/** For photos without a thumbnail inside, such as JPGs that were edited. */
+async function makeThumb(info) {
+  const bitmap = await createImageBitmap(info.preview ? cut(info.file, info.preview) : cut(info.fullFile, info.full), { resizeWidth: 200, resizeQuality: "medium" });
+  const canvas = Object.assign(document.createElement("canvas"), { width: bitmap.width, height: bitmap.height });
+  canvas.getContext("2d").drawImage(bitmap, 0, 0);
+  bitmap.close();
+  return URL.createObjectURL(await new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("no picture"))), "image/jpeg", 0.8)));
+}
+
+async function readThumbs() {
+  for (const p of photos) {
+    if (p.thumb !== undefined) continue;
+    const info = await infoOf(p);
+    const made = info.thumb ? null : await makeThumb(info).catch(() => null);
+    p.thumb = info.thumb ? URL.createObjectURL(cut(p.files[0], info.thumb)) : made;
+    // A little larger than its tile, which cuts off the black bars cameras put in thumbnails.
+    const turn = info.thumb ? info.turn : info.preview ? info.previewTurn : info.fullTurn;
+    p.thumbTurn = `rotate(${{ 3: 180, 6: 90, 8: 270 }[turn] || 0}deg) scale(1.16)`;
+    if (tiles.has(p)) renderTile(p);
+    if (p === cur) $("exif").textContent = [info.exif, $("exif").textContent].filter(Boolean).join("  ");
+  }
+}
+function renderTile(p) {
+  if (!p.thumb) return;
+  tiles.get(p).querySelector("img")?.remove();
+  tiles.get(p).insertAdjacentHTML("afterbegin", `<img alt="" src="${p.thumb}" style="transform:${p.thumbTurn}">`);
+  tiles.get(p).dataset.look = `${markOf(p)}|${!!saved[p.key]}|${p.thumb}`;
+}
+
+let reading = Promise.resolve();
+function take(input) {
+  const files = [...input.files];
+  input.value = "";
+  if (!files.length) return;
+  const other = addFiles(files);
+  if (!photos.length) { $("startError").textContent = "None of those are Canon, Fuji or Nikon RAWs, or JPG photos."; return; }
+  $("start").hidden = true;
+  $("viewer").hidden = false;
+  refilter();
+  show(cur || list.find((p) => !markOf(p)) || list[0]).then(() => { if (other) say(`${other} other file${other === 1 ? "" : "s"} left out`); });
+  reading = reading.then(readThumbs);
+}
+$("pickFirst").onchange = () => take($("pickFirst"));
+$("pickMore").onchange = () => take($("pickMore"));
+new ResizeObserver(() => { if (cur && !$("viewer").hidden) show(cur); }).observe(stage);
+
+// ---- Saving: one zip, without loading the photos into memory -------------------------------------------
+
+const checker = new Worker(URL.createObjectURL(new Blob([`
+  const T = Array.from({ length: 8 }, () => new Uint32Array(256));
+  for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; T[0][i] = c; }
+  for (let i = 0; i < 256; i++) for (let k = 1; k < 8; k++) T[k][i] = T[0][T[k - 1][i] & 255] ^ (T[k - 1][i] >>> 8);
+  const [t0, t1, t2, t3, t4, t5, t6, t7] = T;
+  let queue = Promise.resolve();
+  onmessage = ({ data: { id, file } }) => { queue = queue.then(async () => {
+    try {
+      let c = -1;
+      for (let at = 0; at < file.size; at += 4194304) {
+        const buf = await file.slice(at, at + 4194304).arrayBuffer(), n = buf.byteLength >> 3, w = new Uint32Array(buf, 0, n * 2);
+        for (let i = 0; i < n * 2; i += 2) {
+          const a = w[i] ^ c, b = w[i + 1];
+          c = t7[a & 255] ^ t6[a >>> 8 & 255] ^ t5[a >>> 16 & 255] ^ t4[a >>> 24] ^ t3[b & 255] ^ t2[b >>> 8 & 255] ^ t1[b >>> 16 & 255] ^ t0[b >>> 24];
+        }
+        const rest = new Uint8Array(buf, n * 8);
+        for (const v of rest) c = t0[(c ^ v) & 255] ^ (c >>> 8);
+      }
+      postMessage({ id, crc: ~c >>> 0 });
+    } catch { postMessage({ id, failed: true }); }
+  }); };`], { type: "text/javascript" })));
+const sums = new Map(), waitingSums = new Map(); // File -> promise of its checksum
+checker.onmessage = ({ data }) => {
+  const [resolve, reject] = waitingSums.get(data.id);
+  waitingSums.delete(data.id);
+  data.failed ? reject(new Error("could not be read")) : resolve(data.crc);
+};
+function checksum(file) {
+  if (!sums.has(file)) {
+    const sum = new Promise((resolve, reject) => { waitingSums.set(sums.size, [resolve, reject]); checker.postMessage({ id: sums.size, file }); });
+    sum.catch(() => {});
+    sums.set(file, sum);
+  }
+  return sums.get(file);
+}
+
+const PART = 2e9; // bytes in one zip at most: larger ones are awkward to open on a phone
+
+// Opened from the Home Screen, an iPhone ignores downloads, so the photos go through the Share menu.
+// It loads what it is given into memory, so only so much fits in one go.
+const installed = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+const GROUP = 3e8; // bytes
+const sharing = installed && !!navigator.canShare?.({ files: [new File(["x"], "x.jpg", { type: "image/jpeg" })] });
+
+/** [{path, file, crc}] to a zip. The files go in as they are, by reference. */
+function zip(entries) {
+  const out = [], index = [];
+  let at = 0;
+  for (const { path, file, crc } of entries) {
+    const name = new TextEncoder().encode(path), d = new Date(file.lastModified);
+    const time = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1;
+    const day = Math.max(0, d.getFullYear() - 1980) << 9 | d.getMonth() + 1 << 5 | d.getDate();
+    const common = (v, o) => { // the fields both headers share
+      v.setUint16(o, 20, true); v.setUint16(o + 2, 0x800, true); v.setUint16(o + 6, time, true); v.setUint16(o + 8, day, true);
+      v.setUint32(o + 10, crc, true); v.setUint32(o + 14, file.size, true); v.setUint32(o + 18, file.size, true); v.setUint16(o + 22, name.length, true);
+    };
+    const local = new DataView(new ArrayBuffer(30)), central = new DataView(new ArrayBuffer(46));
+    local.setUint32(0, 0x04034b50, true); common(local, 4);
+    central.setUint32(0, 0x02014b50, true); central.setUint16(4, 20, true); common(central, 6); central.setUint32(42, at, true);
+    out.push(local, name, file);
+    index.push(central, name);
+    at += 30 + name.length + file.size;
+  }
+  const length = index.reduce((n, p) => n + p.byteLength, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true);
+  end.setUint32(12, length, true); end.setUint32(16, at, true);
+  return new Blob([...out, ...index, end], { type: "application/zip" });
+}
+
+function saveFile(filename, data) {
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(data), download: filename });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 600000);
+}
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const amount = (n) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(n / 1e6))} MB`);
+const toSave = () => photos.filter((p) => (markOf(p) === "yes" || ($("withMaybe").checked && markOf(p) === "maybe")) && ($("again").checked || !saved[p.key]));
+
+function renderAsk() {
+  const chosen = toSave(), total = chosen.reduce((n, p) => n + bytes(p), 0);
+  $("title").textContent = `Save ${plural(chosen.length, "photo")}`;
+  $("size").textContent = `${plural(chosen.reduce((n, p) => n + p.files.length, 0), "file")}, ${amount(total)}`;
+  const maybes = photos.filter((p) => markOf(p) === "maybe" && ($("again").checked || !saved[p.key])).length;
+  $("maybeWrap").hidden = !maybes;
+  $("maybeText").textContent = `Also save ${plural(maybes, "maybe")}`;
+  const again = photos.filter((p) => markOf(p) === "yes" && saved[p.key]).length;
+  $("againWrap").hidden = !again;
+  $("againText").textContent = `Also save ${again} yes saved earlier`;
+  $("folderField").hidden = $("splitWrap").hidden = sharing;
+  $("go").textContent = `Save ${plural(chosen.length, "photo")}`;
+  $("go").disabled = !chosen.length;
+}
+
+$("save").onclick = () => {
+  finishMark();
+  $("ask").hidden = false;
+  $("run").hidden = true;
+  $("withMaybe").checked = $("again").checked = false;
+  $("askError").textContent = "";
+  const first = toSave()[0] || photos[0], d = new Date(Math.min(first.files[0].lastModified, Date.now()));
+  $("folder").value = d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  renderAsk();
+  $("dialog").showModal();
+};
+$("withMaybe").onchange = $("again").onchange = renderAsk;
+$("notYet").onclick = $("close").onclick = () => $("dialog").close();
+$("dialog").onclose = () => { stopped = true; render(); };
+
+/** Photos in groups that fit in memory. A RAW and its JPG stay together. */
+function shareGroups() {
+  const groups = [], used = new Set();
+  for (const p of toSave()) {
+    if (!groups.length || groups.at(-1).size + bytes(p) > GROUP) groups.push({ size: 0, files: [], photos: [] });
+    const g = groups.at(-1);
+    // Two photos can share a name. Both halves of a pair always get the same new one.
+    let name = p.name;
+    for (let n = 2; used.has(name.toUpperCase()); n++) name = `${p.name}_${n}`;
+    used.add(name.toUpperCase());
+    g.size += bytes(p);
+    g.photos.push(p);
+    g.files.push(...p.files.map((f) => new File([f], name + f.name.slice(f.name.lastIndexOf(".")), { type: f.type || "application/octet-stream", lastModified: f.lastModified })));
+  }
+  $("ask").hidden = $("bar").hidden = $("after").hidden = true;
+  $("run").hidden = $("shareHelp").hidden = false;
+  $("runError").textContent = "";
+  const total = groups.reduce((n, g) => n + g.photos.length, 0);
+  let at = 0, count = 0;
+  const b = Object.assign(document.createElement("button"), { type: "button", className: "primary" });
+  const label = () => {
+    const g = groups[at];
+    $("runTitle").textContent = !g ? `${plural(total, "photo")} saved` : groups.length > 1 ? `Group ${at + 1} of ${groups.length}` : `Save ${plural(total, "photo")}`;
+    $("shareCount").textContent = groups.length > 1 && g ? `${count} of ${total} photos saved. The iPhone takes about ${amount(GROUP)} at a time.` : "";
+    $("shareHelp").hidden = b.hidden = !g;
+    if (g) b.textContent = `Save ${plural(g.photos.length, "photo")} (${amount(g.size)})`;
+  };
+  b.onclick = async () => {
+    const g = groups[at];
+    b.disabled = true;
+    $("runError").textContent = "";
+    try {
+      await navigator.share({ files: g.files });
+      for (const p of g.photos) saved[p.key] = 1;
+      remember("photocull-saved", saved);
+      count += g.photos.length;
+      at++;
+    } catch (err) {
+      $("runError").textContent = err.name === "AbortError" ? "Not saved. Tap the button to try again." : "The iPhone could not take these photos. Close other apps and try again.";
+    }
+    b.disabled = false;
+    label();
+  };
+  $("parts").replaceChildren(b);
+  label();
+}
+
+let stopped = false;
+$("ask").onsubmit = async (e) => {
+  e.preventDefault();
+  if (sharing) return shareGroups();
+  const folder = $("folder").value.trim().replace(/[\\/:*?"<>|\x00-\x1f]/g, "-").replace(/^\.+|\.+$/g, "");
+  if (!folder) { $("askError").textContent = "Give the folder a name."; return; }
+  const chosen = toSave(), total = chosen.reduce((n, p) => n + bytes(p), 0), split = $("split").checked;
+  stopped = false;
+  $("ask").hidden = true;
+  $("run").hidden = false;
+  $("parts").replaceChildren();
+  $("after").hidden = $("shareHelp").hidden = true;
+  $("shareCount").textContent = "";
+  $("runError").textContent = "";
+  $("bar").hidden = false;
+  $("bar").value = 0;
+  $("runTitle").textContent = `Getting ${plural(chosen.length, "photo")} ready`;
+
+  const parts = [], used = new Set(), failed = [];
+  let done = 0;
+  for (const p of chosen) {
+    let entries;
+    try {
+      // Two photos can share a name. Both halves of a pair always get the same new one.
+      let name = p.name;
+      for (let n = 2; used.has(name.toUpperCase()); n++) name = `${p.name}_${n}`;
+      entries = await Promise.all(p.files.map(async (file) => ({
+        file, crc: await checksum(file),
+        path: [folder, split && (RAW.test(file.name) ? "Raw" : "Jpg"), name + file.name.slice(file.name.lastIndexOf("."))].filter(Boolean).join("/"),
+      })));
+      used.add(name.toUpperCase());
+    } catch { failed.push(p.name); p.files.forEach((f) => sums.delete(f)); }
+    if (stopped) return;
+    if (entries) {
+      if (!parts.length || parts.at(-1).size + bytes(p) > PART) parts.push({ size: 0, entries: [], photos: [] });
+      const part = parts.at(-1);
+      part.size += bytes(p);
+      part.entries.push(...entries);
+      part.photos.push(p);
+    }
+    done += bytes(p);
+    $("bar").value = done / total;
+  }
+  $("bar").hidden = true;
+  if (failed.length) $("runError").textContent = `Could not be read and left out: ${failed.join(", ")}. Add them again and save once more.`;
+  if (!parts.length) { $("runTitle").textContent = "Nothing could be saved"; return; }
+  $("runTitle").textContent = parts.length > 1 ? `Ready, in ${parts.length} zips` : "Ready to save";
+  $("afterName").textContent = folder;
+  parts.forEach((part, i) => {
+    const file = parts.length > 1 ? `${folder} ${i + 1} of ${parts.length}.zip` : `${folder}.zip`;
+    const b = Object.assign(document.createElement("button"), { type: "button", className: "primary", textContent: `Save ${file} (${amount(part.size)})` });
+    b.onclick = () => {
+      b.disabled = true;
+      $("runError").textContent = "";
+      try {
+        saveFile(file, zip(part.entries));
+        for (const p of part.photos) saved[p.key] = 1;
+        remember("photocull-saved", saved);
+        b.textContent = `${file} handed to your phone`;
+        b.className = "";
+        $("after").hidden = false;
+      } catch (err) { $("runError").textContent = err.message; b.disabled = false; }
+    };
+    $("parts").append(b);
+  });
+};
+
+// ---- Without internet ---------------------------------------------------------------------------------
+
+if ("serviceWorker" in navigator) (async () => {
+  const tell = (message) => { $("offline").textContent = message; $("offline").hidden = false; };
+  try {
+    await navigator.serviceWorker.register("sw.js");
+    await navigator.serviceWorker.ready;
+    navigator.storage?.persist?.().catch(() => {});
+    tell(installed ? "Ready. Works without internet." : "To keep it on your iPhone: tap Share, then Add to Home Screen. Open it from there once, and after that it works without internet.");
+  } catch { if (!installed) tell("This address can't keep the app on your phone. It only works here with internet."); }
+})();
+}
+</script>
+</body>
+</html>

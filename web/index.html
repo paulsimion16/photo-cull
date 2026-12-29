@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Cull</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<svg hidden>
+  <symbol id="i-yes" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></symbol>
+  <symbol id="i-no" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-maybe" viewBox="0 0 16 16"><path d="M5.2 6A2.8 2.8 0 1 1 9 8.6c-.7.3-1 .8-1 1.5M8 12.6v.1"/></symbol>
+  <symbol id="i-imported" viewBox="0 0 16 16"><path d="M8 2.5v7M5 7l3 3 3-3M3 13h10"/></symbol>
+</svg>
+
+<header class="top">
+  <button id="source" class="quiet" title="Open another card or folder"></button>
+  <button id="chosen" title="Choose which photos to go through"></button>
+  <div id="tabs" class="tabs" role="group" aria-label="Show"></div>
+  <label id="hideWrap" class="check" hidden><input type="checkbox" id="hideImported"><span id="hideText"></span></label>
+  <span class="gap"></span>
+  <button id="help" class="quiet" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button>
+  <button id="import" class="primary" disabled>Import</button>
+</header>
+
+<main id="stage" class="stage">
+  <canvas id="canvas"></canvas>
+  <div id="corner" class="corner" hidden><svg><use/></svg></div>
+  <div id="note" class="note" hidden></div>
+  <div id="empty" class="empty" hidden></div>
+</main>
+
+<section id="controls" class="controls" aria-label="This photo">
+  <div class="info">
+    <div class="name"><span id="name"></span> <span id="count" class="dim"></span> <span id="tag" class="tag" hidden><svg><use/></svg><span id="tagText"></span></span></div>
+    <div id="exif" class="dim"></div>
+  </div>
+  <div class="marks">
+    <button data-mark="no" class="mark no"><svg><use href="#i-no"/></svg>No<kbd>N</kbd></button>
+    <button data-mark="maybe" class="mark maybe"><svg><use href="#i-maybe"/></svg>Maybe<kbd>M</kbd></button>
+    <button data-mark="yes" class="mark yes"><svg><use href="#i-yes"/></svg>Yes<kbd>Y</kbd></button>
+  </div>
+  <div class="view">
+    <button id="fine" class="toggle" aria-pressed="false" title="The RAW starts as a quick, smaller version. This shows all of its pixels, for zooming in" hidden>Full quality<kbd>F</kbd></button>
+    <button id="raw" class="toggle" aria-pressed="false" title="Show the RAW file itself, before any processing, instead of the camera's JPEG">RAW<kbd>R</kbd></button>
+  </div>
+</section>
+
+<div id="strip" class="strip" tabindex="-1" aria-label="Chosen photos"><div id="stripInner"></div></div>
+
+<section id="chooser" class="chooser" aria-labelledby="chooserTitle" hidden>
+  <header class="top">
+    <h1 id="chooserTitle">Choose photos</h1>
+    <span id="chooserFrom" class="dim"></span>
+    <span class="gap"></span>
+    <label id="chooserHideWrap" class="check" hidden><input type="checkbox" id="chooserHide"><span id="chooserHideText"></span></label>
+    <button id="pickAll">Select all days</button>
+    <button id="pickNone">Clear all</button>
+    <button id="chooserOther" class="quiet">Other card or folder…</button>
+  </header>
+  <div id="days" class="days" tabindex="-1"></div>
+  <footer class="chooserEnd">
+    <span id="pickedText" class="dim"></span>
+    <button id="chooserBack" class="quiet" hidden>Cancel</button>
+    <button id="chooserGo" class="primary big"></button>
+  </footer>
+</section>
+
+<section id="start" class="start" hidden>
+  <div class="startBox">
+    <h1 id="startTitle">Put your SD card in</h1>
+    <p id="startText" class="dim">It opens by itself as soon as Windows sees it.</p>
+    <div id="cards"></div>
+    <div class="row">
+      <button id="openFolder">Open a folder…</button>
+      <button id="startBack" class="quiet" hidden>Back to photos</button>
+    </div>
+    <p id="startError" class="error" role="alert"></p>
+  </div>
+</section>
+
+<dialog id="importDialog" aria-labelledby="importTitle">
+  <form id="importForm" method="dialog">
+    <h2 id="importTitle"></h2>
+    <p id="importSize" class="dim"></p>
+
+    <div class="switch" role="radiogroup" aria-label="Where to">
+      <label><input type="radio" name="where" value="new" checked><span>New folder</span></label>
+      <label><input type="radio" name="where" value="existing"><span>Existing folder</span></label>
+    </div>
+
+    <label id="nameField" class="field"><span>Name</span><input id="folderName" autocomplete="off" spellcheck="false" maxlength="120"></label>
+
+    <div class="field">
+      <span id="pickLabel">Create it in</span>
+      <input id="folderSearch" type="search" placeholder="Search your folders" autocomplete="off" spellcheck="false" aria-labelledby="pickLabel">
+      <div id="folderList" class="folders" role="listbox" aria-labelledby="pickLabel" tabindex="0"></div>
+      <div class="row small">
+        <button type="button" id="browse" class="link">Choose another folder…</button>
+        <button type="button" id="library" class="link">Change photo library…</button>
+      </div>
+    </div>
+
+    <label class="check"><input type="checkbox" id="split"> <span>Put RAW and JPG files in separate folders (Raw, Jpg)</span></label>
+    <label class="check" id="maybeWrap"><input type="checkbox" id="withMaybe"> <span id="maybeText"></span></label>
+    <label class="check" id="againWrap"><input type="checkbox" id="again"> <span id="againText"></span></label>
+
+    <p id="destination" class="destination"></p>
+    <p id="importError" class="error" role="alert"></p>
+    <div class="row end">
+      <button type="button" id="importClose" class="quiet">Not yet</button>
+      <button type="submit" id="importGo" class="primary"></button>
+    </div>
+  </form>
+
+  <div id="importRun" hidden>
+    <h2 id="runTitle"></h2>
+    <progress id="runBar" max="1" value="0"></progress>
+    <p id="runText" class="dim"></p>
+    <ul id="runErrors" class="error"></ul>
+    <div class="row end">
+      <button id="runCancel" class="quiet">Stop</button>
+      <button id="runReveal" hidden>Open folder</button>
+      <button id="runDone" class="primary" hidden>Done</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">Keyboard shortcuts</h2>
+  <dl class="keys">
+    <dt><kbd>Y</kbd> or <kbd>↑</kbd></dt><dd>Yes, then next photo</dd>
+    <dt><kbd>N</kbd> or <kbd>↓</kbd></dt><dd>No, then next photo</dd>
+    <dt><kbd>M</kbd></dt><dd>Maybe, then next photo</dd>
+    <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous / next photo</dd>
+    <dt>Double-click</dt><dd>Zoom in there, and back out</dd>
+    <dt>Wheel or pinch</dt><dd>Zoom in and out</dd>
+    <dt>Drag</dt><dd>Move around while zoomed in</dd>
+    <dt><kbd>R</kbd></dt><dd>RAW or camera JPEG</dd>
+    <dt><kbd>F</kbd></dt><dd>Full quality, while looking at a RAW</dd>
+    <dt><kbd>U</kbd></dt><dd>Remove the mark</dd>
+    <dt><kbd>Ctrl</kbd> <kbd>Z</kbd></dt><dd>Undo the last mark</dd>
+  </dl>
+  <form method="dialog" class="row end"><button class="primary">Close</button></form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>
