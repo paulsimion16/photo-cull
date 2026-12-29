@@ -3,6 +3,8 @@ import io, os, struct, sys, time
 from PIL import Image, ImageDraw
 
 root = sys.argv[1]
+META = bytes.fromhex("85c0b687820f11e08111f4ce462b6a48")
+PREVIEW = bytes.fromhex("eaf42b5e1c984b88b9fbb7dc406e4d16")
 COLOURS = ["#c96f4a", "#4a7fc9", "#5aa469", "#8d62b5", "#c9a24a"]
 
 
@@ -23,9 +25,9 @@ def box(kind, body):
 def cr3(jpeg, turn):
     """The parts of a Canon RAW that the app reads."""
     tiff = b"II*\0" + struct.pack("<IH", 8, 1) + struct.pack("<HHIHH", 0x112, 3, 1, turn, 0) + bytes(4)
-    moov = box(b"moov", box(b"uuid", bytes(16) + box(b"CMT1", tiff)))
+    moov = box(b"moov", box(b"uuid", META + box(b"CMT1", tiff)))
     preview = box(b"PRVW", bytes(4) + struct.pack(">HHHHI", 1, 1620, 1080, 1, len(jpeg)) + jpeg)
-    return box(b"ftyp", b"crx \0\0\0\1") + moov + box(b"uuid", bytes(16) + bytes(8) + preview) + box(b"mdat", os.urandom(200_000))
+    return box(b"ftyp", b"crx \0\0\0\1") + moov + box(b"uuid", PREVIEW + bytes(8) + preview) + box(b"mdat", os.urandom(200_000))
 
 
 def raf(jpeg):
